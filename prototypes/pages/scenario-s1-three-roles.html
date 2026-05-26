@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>S1 · 三角色视图差异</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+.role-col {
+  background: #fff; border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow); display: flex; flex-direction: column;
+}
+.role-col-banner { padding: 14px 16px; color: #fff; font-weight: 600; font-size: 13.5px; }
+.role-col-banner.admin { background: linear-gradient(90deg,#2563eb,#4338ca); }
+.role-col-banner.supervisor { background: linear-gradient(90deg,#7c3aed,#a855f7); }
+.role-col-banner.teacher { background: linear-gradient(90deg,#059669,#10b981); }
+.role-col-body { padding: 16px; flex:1; }
+.role-section { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed var(--gray-200); }
+.role-section:last-child { border: none; padding-bottom: 0; margin-bottom: 0; }
+.role-section h4 { font-size: 12px; color: var(--gray-500); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+.btn-list .btn { display: block; margin-bottom: 6px; width: 100%; justify-content:center; }
+.btn-disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
+.tab-list { display: flex; flex-wrap: wrap; gap: 4px; font-size: 12px; }
+.tab-list span { padding: 3px 8px; background: var(--primary-50); color: var(--primary-700); border-radius: 4px; }
+.tab-list span.no { background: var(--gray-100); color: var(--gray-400); text-decoration: line-through; }
+.compare-row { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--gray-100); font-size:12.5px; }
+.compare-row:first-child { font-weight:600; color: var(--gray-500); font-size:11px; text-transform: uppercase; }
+.yes { color: var(--success); } .no { color: var(--danger); } .partial { color: var(--warning); }
+</style>
+</head>
+<body>
+
+<div class="main" style="max-width:1600px;margin:0 auto;padding:24px;">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">🔴 场景 S1 · 三角色视图差异（P0 核心）</div>
+      <div class="page-subtitle">同一学员 <b>张阿姨 (S20260308000123)</b> 在三种角色视角下的页面差异 · 这是权限系统最直观的视觉证据</div>
+    </div>
+    <a href="../index.html" class="btn btn-default">← 返回原型导航</a>
+  </div>
+
+  <div class="banner banner-info">
+    <span>💡</span>
+    <div>
+      <b>本场景目的：</b>让业务方一眼理解三层权限模型（功能权限 + 数据范围 + 学员关系）的视觉表现。<b>同一学员、同一时刻、三种视角</b>——观察"看见什么"和"能做什么"的差异。
+    </div>
+  </div>
+
+  <!-- 三栏并排 -->
+  <div class="three-col mt-4">
+
+    <!-- 管理员 -->
+    <div class="role-col">
+      <div class="role-col-banner admin">
+        👤 管理员视角 · 李管理员（admin）
+      </div>
+      <div class="role-col-body">
+
+        <div class="role-section">
+          <h4>🛡️ 权限标识</h4>
+          <div class="text-sm">
+            数据范围：<span class="tag tag-info">ALL</span><br>
+            学员关系：<span class="tag tag-success">ALLOW_FULL</span><br>
+            功能权限：<b class="text-success">56 / 56</b>（全部）
+          </div>
+        </div>
+
+        <div class="role-section">
+          <h4>📑 可见 Tab（7/7）</h4>
+          <div class="tab-list">
+            <span>概览</span><span>服务记录(23)</span><span>聊天(523)</span>
+            <span>流转历史</span><span>订单</span><span>商机</span><span>操作日志</span>
+          </div>
+        </div>
+
+        <div class="role-section">
+          <h4>🔧 可执行操作</h4>
+          <div class="btn-list">
+            <button class="btn btn-primary btn-sm">✏️ 编辑信息</button>
+            <button class="btn btn-default btn-sm">🏷️ 添加标签</button>
+            <button class="btn btn-default btn-sm">📝 添加服务记录</button>
+            <button class="btn btn-warning btn-sm">⚡ 调整团队</button>
+            <button class="btn btn-warning btn-sm">⚡ 调整阶段</button>
+            <button class="btn btn-warning btn-sm">⚡ 强制流转</button>
+            <button class="btn btn-danger btn-sm">🗑️ 删除学员</button>
+          </div>
+        </div>
+
+        <div class="role-section">
+          <h4>💎 敏感字段</h4>
+          <div class="text-sm">
+            手机号：<b>13888889999</b>（明文）<br>
+            微信号：<b>zhang_ayi_2026</b><br>
+            企微 ID：<b>wxid_xxxxxx</b><br>
+            身份证：<span class="text-muted">未填</span>
+          </div>
+        </div>
+
+        <div class="role-section">
+          <h4>📊 全局元数据</h4>
+          <div class="text-sm">
+            创建人：陈老师<br>
+            历史负责人：1 位<br>
+            <a href="#">📜 完整 42 条操作日志</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主管 -->
+    <div class="role-col">
+      <div class="role-col-banner supervisor">
+        👥 主管视角 · 王主管（sup_tc）
+      </div>
+      <div class="role-col-body">
+
+        <div class="role-section">
+          <h4>🛡️ 权限标识</h4>
+          <div class="text-sm">
+            数据范围：<span class="tag tag-purple">TEAM_MANAGED</span><br>
+            学员关系：<span class="tag tag-success">ALLOW_FULL</span> <span class="text-muted text-sm">(下属的学员)</span><br>
+            功能权限：<b>32 / 56</b>
+          </div>
+        </div>
+
+        <div class="role-section">
+          <h4>📑 可见 Tab（7/7）</h4>
+          <div class="tab-list">
+            <span>概览</span><span>服务记录(23)</span><span>聊天(523)</span>
+            <span>流转历史</span><span>订单</span><span>商机</span><span>操作日志</span>
+          </div>
+          <div class="text-sm text-muted mt-3">日志范围：仅团队相关</div>
+        </div>
+
+        <div class="role-section">
+          <h4>🔧 可执行操作</h4>
+          <div class="btn-list">
+            <button class="btn btn-primary btn-sm">✏️ 编辑信息</button>
+            <button class="btn btn-default btn-sm">🏷️ 添加标签</button>
+            <button class="btn btn-default btn-sm">📝 添加服务记录</button>
+            <button class="btn btn-warning btn-sm">⚡ 调整团队</button>
+            <button class="btn btn-warning btn-sm">⚡ 调整班主任</button>
+            <button class="btn btn-default btn-sm">📨 发起流转</button>
+            <button class="btn-disabled btn btn-sm" style="background:var(--gray-100);color:var(--gray-400)">⚡ 强制流转（仅管理员）</button>
+            <button class="btn-disabled btn btn-sm" style="background:var(--gray-100);color:var(--gray-400)">🗑️ 删除（仅管理员）</button>
+          </div>
+        </div>
+
+        <div class="role-section">
+          <h4>💎 敏感字段</h4>
+          <div class="text-sm">
+            手机号：<b>13888889999</b>（明文）<br>
+            微信号：<b>zhang_ayi_2026</b><br>
+            企微 ID：<b>wxid_xxxxxx</b>
+          </div>
+        </div>
+
+        <div class="role-section">
+          <h4>📊 团队管理</h4>
+          <div class="text-sm">
+            <a href="#">查看下属班主任的全部学员</a><br>
+            <a href="#">📊 团队转化漏斗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 班主任 -->
+    <div class="role-col">
+      <div class="role-col-banner teacher">
+        🧑‍🏫 班主任视角 · 陈老师（teacher_a · 当前负责人）
+      </div>
+      <div class="role-col-body">
+
+        <div class="role-section">
+          <h4>🛡️ 权限标识</h4>
+          <div class="text-sm">
+            数据范围：<span class="tag tag-success">OWN_CURRENT</span><br>
+            学员关系：<span class="tag tag-success">ALLOW_FULL</span> <span class="text-muted text-sm">(我当前负责)</span><br>
+            功能权限：<b>22 / 56</b>
+          </div>
+        </div>
+
+        <div class="role-section">
+          <h4>📑 可见 Tab（5/7）</h4>
+          <div class="tab-list">
+            <span>概览</span><span>服务记录(23)</span><span>聊天(523)</span>
+            <span>流转历史</span><span class="no">订单</span>
+            <span>商机</span><span class="no">操作日志(自己)</span>
+          </div>
+          <div class="text-sm text-muted mt-3">日志范围：仅自己的</div>
+        </div>
+
+        <div class="role-section">
+          <h4>🔧 可执行操作</h4>
+          <div class="btn-list">
+            <button class="btn btn-primary btn-sm">✏️ 编辑信息</button>
+            <button class="btn btn-default btn-sm">🏷️ 添加标签</button>
+            <button class="btn btn-default btn-sm">📝 添加服务记录</button>
+            <button class="btn-disabled btn btn-sm" style="background:var(--gray-100);color:var(--gray-400)">⚡ 调整团队（仅主管）</button>
+            <button class="btn btn-default btn-sm">📨 发起流转</button>
+            <button class="btn-disabled btn btn-sm" style="background:var(--gray-100);color:var(--gray-400)">⚡ 强制流转（仅管理员）</button>
+            <button class="btn-disabled btn btn-sm" style="background:var(--gray-100);color:var(--gray-400)">🗑️ 删除（仅管理员）</button>
+          </div>
+        </div>
+
+        <div class="role-section">
+          <h4>💎 敏感字段</h4>
+          <div class="text-sm">
+            手机号：<b>13888889999</b>（自己当前负责，明文）<br>
+            微信号：<b>zhang_ayi_2026</b><br>
+            企微 ID：<b>wxid_xxxxxx</b>
+          </div>
+        </div>
+
+        <div class="role-section">
+          <h4>📊 个人范围</h4>
+          <div class="text-sm">
+            可看：自己当前负责的 32 名学员<br>
+            历史承接：12 名（仅有限只读）<br>
+            被授权：3 名
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 关键差异表 -->
+  <div class="card mt-4">
+    <div class="card-title mb-3">🔍 关键差异对照表</div>
+    <div class="compare-row" style="grid-template-columns: 240px 1fr 1fr 1fr;">
+      <div>差异点</div>
+      <div>👤 管理员</div>
+      <div>👥 主管</div>
+      <div>🧑‍🏫 班主任</div>
+    </div>
+    <div class="compare-row" style="grid-template-columns: 240px 1fr 1fr 1fr;">
+      <div>顶部提示色</div>
+      <div class="yes">蓝色 admin 横条</div>
+      <div class="yes">紫色 supervisor 横条</div>
+      <div class="yes">绿色 teacher 横条</div>
+    </div>
+    <div class="compare-row" style="grid-template-columns: 240px 1fr 1fr 1fr;">
+      <div>能看到学员</div>
+      <div class="yes">全部 ALL</div>
+      <div class="yes">下属班主任的全部</div>
+      <div class="partial">仅自己当前/历史/被授权</div>
+    </div>
+    <div class="compare-row" style="grid-template-columns: 240px 1fr 1fr 1fr;">
+      <div>删除学员按钮</div>
+      <div class="yes">✓ 可见</div>
+      <div class="no">✗ 隐藏</div>
+      <div class="no">✗ 隐藏</div>
+    </div>
+    <div class="compare-row" style="grid-template-columns: 240px 1fr 1fr 1fr;">
+      <div>调整学员团队</div>
+      <div class="yes">✓ 可</div>
+      <div class="yes">✓ 可（团队范围内）</div>
+      <div class="no">✗ 不可（仅看到禁用按钮）</div>
+    </div>
+    <div class="compare-row" style="grid-template-columns: 240px 1fr 1fr 1fr;">
+      <div>强制流转</div>
+      <div class="yes">✓ admin_force</div>
+      <div class="no">✗ 不可</div>
+      <div class="no">✗ 不可</div>
+    </div>
+    <div class="compare-row" style="grid-template-columns: 240px 1fr 1fr 1fr;">
+      <div>操作日志范围</div>
+      <div class="yes">log:view_all</div>
+      <div class="partial">log:view_team</div>
+      <div class="partial">log:view_self</div>
+    </div>
+    <div class="compare-row" style="grid-template-columns: 240px 1fr 1fr 1fr;">
+      <div>商机/订单 Tab 删除</div>
+      <div class="yes">✓ 可</div>
+      <div class="yes">✓ 可</div>
+      <div class="no">✗ 隐藏</div>
+    </div>
+  </div>
+
+  <!-- 数据流面板 -->
+  <div class="card mt-4">
+    <div class="card-title mb-3">⚙️ 后端实现逻辑（StudentPermissionChecker.canViewStudent）</div>
+    <div class="dataflow">
+      <span class="key">canViewStudent</span>(userId, studentId):
+      <br>&nbsp;&nbsp;<span class="add">if isAdmin(userId):</span> return <b>ALLOW_FULL</b> &nbsp; <span class="key">// 管理员视角走此分支</span>
+      <br>
+      <br>&nbsp;&nbsp;s = loadStudent(studentId)
+      <br>
+      <br>&nbsp;&nbsp;<span class="add">if s.current_owner_id == userId:</span> return <b>ALLOW_FULL</b> &nbsp; <span class="key">// 班主任陈老师走此分支</span>
+      <br>&nbsp;&nbsp;<span class="add">if isCurrentSupervisorOf(userId, s.current_owner_id):</span> return <b>ALLOW_FULL</b> &nbsp; <span class="key">// 王主管走此分支</span>
+      <br>&nbsp;&nbsp;if existsActiveOwnerHistory(userId, studentId): return <span class="upd">ALLOW_LIMITED_READONLY</span> &nbsp; <span class="key">// 历史承接 → 见 S3</span>
+      <br>&nbsp;&nbsp;if hasGrant(userId, studentId): return <span class="upd">ALLOW_GRANTED</span>
+      <br>&nbsp;&nbsp;<span class="del">return DENY</span> &nbsp; <span class="key">// 其他班主任走此分支 → 看不到</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

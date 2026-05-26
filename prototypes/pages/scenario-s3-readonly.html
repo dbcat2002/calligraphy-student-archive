@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>S3 · 历史承接人有限只读视图</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+.cmp-col { background:#fff; border-radius: var(--radius-lg); overflow:hidden; box-shadow: var(--shadow); }
+.cmp-col-h { padding: 14px 16px; color:#fff; font-weight:600; }
+.cmp-col-h.before { background: linear-gradient(90deg,#059669,#10b981); }
+.cmp-col-h.after { background: linear-gradient(90deg,#d97706,#f59e0b); }
+.cmp-col-b { padding: 0; }
+.cmp-row { padding: 12px 16px; border-bottom:1px solid var(--gray-100); }
+.cmp-row:last-child { border:none; }
+.cmp-row .label-row { font-size:11px; color:var(--gray-500); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+.field { font-size: 13.5px; }
+.btn-row { display: flex; gap:6px; flex-wrap:wrap; }
+.btn-row .btn { font-size: 11px; padding: 3px 10px; }
+.crossed { text-decoration: line-through; opacity: .5; }
+</style>
+</head>
+<body>
+
+<div class="main" style="max-width:1500px;margin:0 auto;padding:24px;">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">🔴 场景 S3 · 历史承接人"有限只读"视图（P0 核心）</div>
+      <div class="page-subtitle">班主任 陈老师 在 流转前 vs 流转后 对同一学员 张阿姨 的视图对比 · 这是最容易翻车的边界，必须用对比图固化</div>
+    </div>
+    <a href="../index.html" class="btn btn-default">← 返回原型导航</a>
+  </div>
+
+  <div class="banner banner-info">
+    <span>🛡️</span>
+    <div>
+      <b>"有限只读"的核心定义</b>：班主任 A 在历史曾承接学员 X，X 流转给 B 之后 — A 不能完全失去对 X 的访问，否则交接断档；
+      也不能完整看到 X，否则违反隐私。系统必须按 owner_history 时间窗口精确裁剪 A 看到的数据。
+    </div>
+  </div>
+
+  <!-- 左右对比 -->
+  <div class="two-col mt-4">
+
+    <!-- 流转前 -->
+    <div class="cmp-col">
+      <div class="cmp-col-h before">✓ 班主任 A · 流转前（当前负责人）</div>
+      <div class="cmp-col-b">
+
+        <div class="cmp-row">
+          <div class="label-row">📍 顶部状态</div>
+          <div style="background:var(--success-light);padding:6px 10px;border-radius:4px;font-size:12.5px;">
+            (无特殊提示条 · 您是当前负责人)
+          </div>
+        </div>
+
+        <div class="cmp-row">
+          <div class="label-row">📋 Tab 1 · 概览</div>
+          <div class="field">
+            <div>姓名：<b>张阿姨</b></div>
+            <div>手机号：<b>13888889999</b>（明文）</div>
+            <div>当前负责人：<b>陈老师（我）</b></div>
+            <div>意向：A 强意向</div>
+          </div>
+          <div class="btn-row mt-3">
+            <button class="btn btn-primary">✏️ 编辑信息</button>
+            <button class="btn btn-default">🏷️ 添加标签</button>
+            <button class="btn btn-default">📝 添加服务记录</button>
+            <button class="btn btn-default">📨 发起流转</button>
+          </div>
+        </div>
+
+        <div class="cmp-row">
+          <div class="label-row">📝 Tab 2 · 服务记录</div>
+          <div class="field">完整 <b>23 条</b> 全部可见</div>
+        </div>
+
+        <div class="cmp-row">
+          <div class="label-row">💬 Tab 3 · 聊天记录</div>
+          <div class="field">完整 <b>523 条</b> 全部消息</div>
+        </div>
+
+        <div class="cmp-row">
+          <div class="label-row">🔄 Tab 4 · 流转历史</div>
+          <div class="field">能看到自己发起的流转</div>
+        </div>
+
+        <div class="cmp-row">
+          <div class="label-row">💰 Tab 5 · 订单</div>
+          <div class="field">可见 + 可新增</div>
+        </div>
+
+        <div class="cmp-row">
+          <div class="label-row">🎯 Tab 6 · 商机</div>
+          <div class="field">可见 + 可新增 / 编辑 / 删除</div>
+        </div>
+
+        <div class="cmp-row">
+          <div class="label-row">📜 Tab 7 · 操作日志</div>
+          <div class="field">本学员相关日志（自己范围）</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 流转后 -->
+    <div class="cmp-col">
+      <div class="cmp-col-h after">⚠️ 班主任 A · 流转后（历史承接 · 有限只读）</div>
+      <div class="cmp-col-b">
+
+        <div class="cmp-row">
+          <div class="label-row">📍 顶部状态</div>
+          <div class="banner banner-warning" style="margin:0;font-size:12.5px;">
+            <span>⚠️</span>
+            <div>此学员已于 <b>2026-05-09 14:32</b> 流转给 <b>王老师</b>，您处于<b>历史只读视图</b></div>
+          </div>
+        </div>
+
+        <div class="cmp-row">
+          <div class="label-row">📋 Tab 1 · 概览（部分字段脱敏）</div>
+          <div class="field">
+            <div>姓名：<b>张阿姨</b></div>
+            <div>手机号：<b style="color:var(--warning)">13****8889</b>（已脱敏）</div>
+            <div>微信号：<b style="color:var(--warning)">zhang_***_2026</b>（已脱敏）</div>
+            <div>当前负责人：<b>王老师</b>（陪伴营 · 刘主管下属）</div>
+            <div>意向：A 强意向（流转时快照）</div>
+          </div>
+          <div class="btn-row mt-3">
+            <button class="btn btn-default crossed" disabled>✏️ 编辑信息</button>
+            <button class="btn btn-default crossed" disabled>🏷️ 添加标签</button>
+            <button class="btn btn-default crossed" disabled>📝 添加服务记录</button>
+            <span class="text-sm text-muted" style="align-self:center;margin-left:auto">所有写入按钮已隐藏</span>
+          </div>
+        </div>
+
+        <div class="cmp-row">
+          <div class="label-row">📝 Tab 2 · 服务记录（按 owner_history 时间窗裁剪）</div>
+          <div class="field">仅 <b style="color:var(--warning)">18 条</b>（您承接期间）</div>
+          <div class="banner banner-warning" style="margin-top:8px;font-size:12px">
+            <span>👁️</span><div>流转后 5 条新增记录不可见</div>
+          </div>
+        </div>
+
+        <div class="cmp-row">
+          <div class="label-row">💬 Tab 3 · 聊天记录（时间窗裁剪）</div>
+          <div class="field">仅 owner_history 时段内的消息（约 320 条）</div>
+        </div>
+
+        <div class="cmp-row">
+          <div class="label-row">🔄 Tab 4 · 流转历史</div>
+          <div class="field">能看到所有流转事件，但<b>接收人姓名后缀脱敏</b></div>
+          <div class="text-sm text-muted mt-3">如：王老师 → 王*</div>
+        </div>
+
+        <div class="cmp-row" style="background: #fef9f3;">
+          <div class="label-row">💰 Tab 5 · 订单 / 🎯 Tab 6 · 商机</div>
+          <div class="field crossed">不可见 / 已隐藏</div>
+        </div>
+
+        <div class="cmp-row" style="background: #fef9f3;">
+          <div class="label-row">📜 Tab 7 · 操作日志</div>
+          <div class="field">仅自己产生的日志</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 边界规则 -->
+  <div class="card mt-4">
+    <div class="card-title mb-3">🛡️ "有限只读"边界规则（权威）</div>
+    <table class="table">
+      <thead><tr><th>项目</th><th>流转前（当前负责人）</th><th>流转后（历史承接 · 有限只读）</th></tr></thead>
+      <tbody>
+        <tr><td>顶部提示</td><td>无</td><td>黄条 + 流转时间 + 接收人</td></tr>
+        <tr><td>编辑按钮</td><td>✓ 可见可点</td><td>✗ 隐藏（不仅是禁用）</td></tr>
+        <tr><td>添加服务记录</td><td>✓</td><td>✗</td></tr>
+        <tr><td>添加标签</td><td>✓</td><td>✗</td></tr>
+        <tr><td>发起新流转</td><td>✓</td><td>✗</td></tr>
+        <tr><td>手机号</td><td>明文 13888889999</td><td>脱敏 13****8889</td></tr>
+        <tr><td>微信号</td><td>明文 zhang_ayi_2026</td><td>脱敏 zhang_***_2026</td></tr>
+        <tr><td>服务记录</td><td>全部 23 条</td><td>仅自己时段（18 条）+ 灰条 "流转后 5 条新增不可见"</td></tr>
+        <tr><td>聊天记录</td><td>全部 523 条</td><td>仅 owner_history 时段内</td></tr>
+        <tr><td>流转历史</td><td>看到自己发起的</td><td>看到所有，但接收人姓名脱敏</td></tr>
+        <tr><td>订单 Tab</td><td>可见</td><td>不可见</td></tr>
+        <tr><td>商机 Tab</td><td>可见 + 可写</td><td>不可见</td></tr>
+        <tr><td>操作日志</td><td>本学员相关</td><td>仅自己产生的</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 后端实现 -->
+  <div class="card mt-4">
+    <div class="card-title mb-3">⚙️ 后端实现：StudentPermissionChecker</div>
+    <div class="dataflow">
+      <div class="h">canViewStudent(userId, studentId)</div>
+      &nbsp;&nbsp;...
+      <br>&nbsp;&nbsp;<span class="upd">if existsActiveOwnerHistory(userId, studentId):</span>
+      <br>&nbsp;&nbsp;&nbsp;&nbsp;return <span class="upd"><b>ALLOW_LIMITED_READONLY</b></span> &nbsp; <span class="key">// 走此分支</span>
+      <br>
+      <br><div class="h">limitedReadVisibleData(userId, studentId)</div>
+      &nbsp;&nbsp;<span class="key">// 1. 时间窗：仅查询 owner_history.started_at ~ ended_at 区间</span>
+      <br>&nbsp;&nbsp;windows = ownerHistoryRepo.findByOwnerAndStudent(userId, studentId)
+      <br>
+      <br>&nbsp;&nbsp;<span class="key">// 2. 服务记录裁剪</span>
+      <br>&nbsp;&nbsp;serviceRecords = filterByTimeWindows(allRecords, windows)
+      <br>
+      <br>&nbsp;&nbsp;<span class="key">// 3. 聊天裁剪 (按 message_time)</span>
+      <br>&nbsp;&nbsp;chatMessages = chatRepo.findByStudentAndTimeRange(studentId, windows)
+      <br>
+      <br>&nbsp;&nbsp;<span class="key">// 4. 字段脱敏</span>
+      <br>&nbsp;&nbsp;student.phone = maskPhone(student.phone) &nbsp;<span class="key">// 138****8889</span>
+      <br>&nbsp;&nbsp;student.wechat_id = maskWechat(student.wechat_id)
+      <br>
+      <br>&nbsp;&nbsp;<span class="key">// 5. UI 端按 accessLevel 隐藏写入按钮 (前端 v-perm + 后端 403 双保险)</span>
+      <br>&nbsp;&nbsp;return { student, serviceRecords, chatMessages, accessLevel: <span class="add">'LIMITED_READONLY'</span> }
+    </div>
+  </div>
+
+  <div class="banner banner-success mt-4">
+    <span>✓</span>
+    <div><b>验收要点：</b>所有写入按钮全部"隐藏"（不仅是禁用）· 服务记录/聊天/订单数量按时间窗精确裁剪 · 联系方式做手机号脱敏 · 顶部黄条文案精确符合规范</div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>员工管理</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'system-employee', breadcrumb:'<a href="../index.html">原型导航</a> / 系统 / <b>员工管理</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">👤 员工管理</div>
+      <div class="page-subtitle">系统员工 · 数据库表 sys_employee</div>
+    </div>
+    <button class="btn btn-primary">➕ 新增员工</button>
+  </div>
+
+  <div class="filter-bar">
+    <div><label class="label">关键词</label><input class="input" placeholder="账号 / 姓名 / 手机号" /></div>
+    <div><label class="label">所属团队</label><select class="select"><option>全部</option><option>训练营</option><option>陪伴营</option><option>会员服务</option></select></div>
+    <div><label class="label">主角色</label><select class="select"><option>全部</option><option>管理员</option><option>主管</option><option>班主任</option></select></div>
+    <div><label class="label">状态</label><select class="select"><option>全部</option><option>启用</option><option>禁用</option></select></div>
+    <div class="filter-actions"><button class="btn btn-primary">🔍 查询</button></div>
+  </div>
+
+  <table class="table">
+    <thead><tr><th>账号</th><th>姓名</th><th>主角色</th><th>所属团队</th><th>当前主管</th><th>名下学员</th><th>状态</th><th>最近登录</th><th>操作</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>admin</b></td><td>李管理员</td>
+        <td><span class="tag tag-info">管理员</span></td>
+        <td>系统管理</td><td>—</td><td>—</td>
+        <td><span class="tag tag-success">启用</span></td>
+        <td>05-09 14:32 · 192.168.1.10</td>
+        <td class="table-actions"><a href="#">查看</a><a href="#">重置密码</a></td>
+      </tr>
+      <tr>
+        <td><b>sup_tc</b></td><td>王主管</td>
+        <td><span class="tag tag-purple">训练营主管</span></td>
+        <td>训练营</td><td>—</td><td>下属 8 人 · 学员 412 人</td>
+        <td><span class="tag tag-success">启用</span></td>
+        <td>05-09 13:15</td>
+        <td class="table-actions"><a href="#">查看</a><a href="#">编辑</a><a href="#">分配主管</a></td>
+      </tr>
+      <tr>
+        <td><b>sup_cc</b></td><td>刘主管</td>
+        <td><span class="tag tag-purple">陪伴营主管</span></td>
+        <td>陪伴营</td><td>—</td><td>下属 5 人 · 学员 287 人</td>
+        <td><span class="tag tag-success">启用</span></td>
+        <td>05-09 11:42</td>
+        <td class="table-actions"><a href="#">查看</a><a href="#">编辑</a></td>
+      </tr>
+      <tr>
+        <td><b>teacher_a</b></td><td>陈老师</td>
+        <td><span class="tag tag-success">训练营班主任</span></td>
+        <td>训练营</td><td>王主管</td><td>当前 32 · 历史 12</td>
+        <td><span class="tag tag-success">启用</span></td>
+        <td>05-09 14:25</td>
+        <td class="table-actions"><a href="#">查看</a><a href="#">编辑</a><a href="#">禁用</a></td>
+      </tr>
+      <tr>
+        <td><b>teacher_b</b></td><td>王老师</td>
+        <td><span class="tag tag-success">陪伴营班主任</span></td>
+        <td>陪伴营</td><td>刘主管</td><td>当前 28 · 历史 5</td>
+        <td><span class="tag tag-success">启用</span></td>
+        <td>05-09 14:32</td>
+        <td class="table-actions"><a href="#">查看</a><a href="#">编辑</a><a href="#">禁用</a></td>
+      </tr>
+      <tr>
+        <td><b>teacher_c</b></td><td>张老师</td>
+        <td><span class="tag tag-success">训练营班主任</span></td>
+        <td>训练营</td><td>王主管</td><td>当前 35</td>
+        <td><span class="tag tag-success">启用</span></td>
+        <td>05-09 12:15</td>
+        <td class="table-actions"><a href="#">查看</a><a href="#">编辑</a></td>
+      </tr>
+      <tr style="opacity:.6">
+        <td><b>teacher_old</b></td><td>赵老师</td>
+        <td><span class="tag">训练营班主任</span></td>
+        <td>训练营</td><td>—</td><td>当前 0 · 历史 89</td>
+        <td><span class="tag tag-danger">已禁用</span></td>
+        <td>04-12 09:30</td>
+        <td class="table-actions"><a href="#">查看</a><a href="#">恢复</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+</main>
+</div>
+</body>
+</html>

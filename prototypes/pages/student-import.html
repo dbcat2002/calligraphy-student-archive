@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>学员导入 · 配置</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'student-import', breadcrumb:'<a href="../index.html">原型导航</a> / 学员 / <b>学员导入</b>'});</script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <header class="header" id="header"></header>
+  <main class="main">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">📥 学员 Excel 导入</div>
+        <div class="page-subtitle">场景 S4 · 五屏流程：配置 → 解析中 → 结果对比 → 错误明细 → 入库成功</div>
+      </div>
+      <a href="#" class="btn btn-default">📜 历史批次</a>
+    </div>
+
+    <!-- 步骤条 -->
+    <div class="steps">
+      <div class="step active">
+        <div class="step-num">1</div><div class="step-label">配置导入参数</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div><div class="step-label">异步解析中</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div><div class="step-label">结果对比</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div><div class="step-label">错误明细</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div><div class="step-label">入库成功</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- 左：配置 -->
+      <div class="card">
+        <div class="card-title mb-4">📋 导入配置</div>
+
+        <div class="form-row">
+          <label class="label">当前阶段 <span class="required">*</span></label>
+          <select class="select">
+            <option selected>训练营</option>
+            <option>陪伴营</option>
+            <option>会员服务</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="label">所属团队 <span class="required">*</span> <span class="text-sm text-muted">（自动联动）</span></label>
+          <select class="select"><option selected>训练营</option></select>
+        </div>
+        <div class="form-row">
+          <label class="label">训练营期数</label>
+          <input class="input" value="2026年6月第1期" />
+        </div>
+        <div class="form-row">
+          <label class="label">默认负责人 <span class="text-sm text-muted">（留空走 Excel 行内 / 待分配池）</span></label>
+          <select class="select">
+            <option>不设置（走 Excel "负责人账号" 列 → 待分配池）</option>
+            <option>陈老师 (teacher_a)</option>
+            <option>张老师 (teacher_b)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="label">默认主管 <span class="text-sm text-muted">（自动联动）</span></label>
+          <input class="input" value="王主管 (sup_tc)" disabled style="background:var(--gray-50);" />
+        </div>
+        <div class="form-row">
+          <label class="label">来源渠道</label>
+          <select class="select"><option>抖音直播</option><option>线下活动</option><option>转介绍</option></select>
+        </div>
+        <div class="form-row">
+          <label class="label">重复处理方式 <span class="required">*</span></label>
+          <div class="flex gap-3" style="flex-direction:column;">
+            <label class="checkbox"><input type="radio" name="dup" /> <b>跳过</b> · 已存在的学员不做任何处理</label>
+            <label class="checkbox"><input type="radio" name="dup" checked /> <b>更新基础信息</b> · 仅更新基础字段，不改归属（推荐）</label>
+            <label class="checkbox"><input type="radio" name="dup" /> <b>逐条提示</b> · 每条重复都需手动确认</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="label">Excel 文件 <span class="required">*</span></label>
+          <div style="border:2px dashed var(--gray-300); border-radius:8px; padding:32px; text-align:center; background:var(--gray-50);">
+            <div style="font-size:32px; opacity:.5;">📁</div>
+            <div style="margin:8px 0 4px;">将文件拖到此处，或<a href="#">点击上传</a></div>
+            <div class="text-sm text-muted">支持 .xlsx / .xls，单文件 ≤ 10MB</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：模板与说明 -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📄 Excel 模板</div>
+            <button class="btn btn-default btn-sm">⬇️ 下载模板</button>
+          </div>
+          <div class="text-sm text-muted mb-3">必填列：学员姓名、手机号 / 微信号 / 企微客户ID 至少一种</div>
+          <table class="table" style="font-size:12px">
+            <thead>
+              <tr>
+                <th>列名</th><th>必填</th><th>示例</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>学员姓名</td><td><span class="tag tag-danger">是</span></td><td>张阿姨</td></tr>
+              <tr><td>微信昵称</td><td>否</td><td>春暖花开</td></tr>
+              <tr><td>手机号</td><td>推荐</td><td>13888889999</td></tr>
+              <tr><td>微信号</td><td>否</td><td>zhang_ayi</td></tr>
+              <tr><td>企微客户ID</td><td>否</td><td>wxid_xxx</td></tr>
+              <tr><td>城市</td><td>否</td><td>北京</td></tr>
+              <tr><td>年龄段</td><td>否</td><td>56-60</td></tr>
+              <tr><td>来源渠道</td><td>否</td><td>抖音直播</td></tr>
+              <tr><td>训练营期数</td><td>否</td><td>2026年6月第1期</td></tr>
+              <tr><td>负责人账号</td><td>否</td><td>teacher_a</td></tr>
+              <tr><td>标签</td><td>否</td><td>直播下粉;强意向</td></tr>
+              <tr><td>备注</td><td>否</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card mt-4">
+          <div class="card-title mb-3">⚙️ 绑定优先级（核心）</div>
+          <ol style="padding-left:20px; font-size:13px; line-height:2;">
+            <li>Excel 行内"负责人账号" → 该用户 + 其当前主管</li>
+            <li>批次"默认负责人" → 该用户 + 其当前主管</li>
+            <li>来源渠道规则匹配（一期预留，暂不启用）</li>
+            <li>都没匹配 → 进入<b style="color:var(--warning)">待分配池</b>（assignment_status=unassigned）</li>
+          </ol>
+        </div>
+
+        <div class="card mt-4">
+          <div class="card-title mb-3">🚦 重复学员三场景</div>
+          <div class="text-sm" style="line-height:1.8">
+            <div>① <b>已在原训练营班主任手中</b> → 按重复策略</div>
+            <div>② <b>已在他人手中</b> → <span class="tag tag-danger">绝不静默改 owner</span> · 提示走流转</div>
+            <div>③ <b>已进入陪伴营/会员阶段</b> → 跳过 · 提示用商机/标签承载</div>
+          </div>
+          <div class="text-sm text-muted mt-3">匹配优先级：external_customer_id &gt; phone &gt; wechat_id &gt; (微信昵称+渠道+±30天)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex gap-3 mt-4" style="justify-content:flex-end;">
+      <a href="student-list.html" class="btn btn-default">取消</a>
+      <a href="student-import-result.html" class="btn btn-primary">🚀 开始导入</a>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

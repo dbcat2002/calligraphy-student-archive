@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>学员列表 · 学员档案系统</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'student-list', breadcrumb:'<a href="../index.html">原型导航</a> / 学员 / <b>学员列表</b>'});</script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <header class="header" id="header"></header>
+  <main class="main">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">学员列表</div>
+        <div class="page-subtitle">数据范围由角色决定 — 班主任只看自己当前/历史/被授权学员；主管看下属；管理员看全部</div>
+      </div>
+      <div class="flex gap-2">
+        <a href="student-import.html" class="btn btn-default">📥 批量导入</a>
+        <a href="student-create.html" class="btn btn-primary">➕ 新增学员</a>
+        <button class="btn btn-default">📤 导出 Excel</button>
+      </div>
+    </div>
+
+    <div class="banner banner-info">
+      <span>🛡️</span>
+      <div>当前数据范围：<b>OWN_CURRENT + OWN_HISTORY + GRANTED</b> · 共 <b>128</b> 条数据。系统已根据您的角色自动过滤。</div>
+    </div>
+
+    <!-- 筛选栏 -->
+    <div class="filter-bar">
+      <div>
+        <label class="label">关键词</label>
+        <input class="input" placeholder="姓名 / 昵称 / 手机号" />
+      </div>
+      <div>
+        <label class="label">当前阶段</label>
+        <select class="select">
+          <option>全部</option>
+          <option>训练营</option>
+          <option>陪伴营</option>
+          <option>会员服务</option>
+        </select>
+      </div>
+      <div>
+        <label class="label">所属团队</label>
+        <select class="select">
+          <option>全部</option>
+          <option>训练营</option>
+          <option>陪伴营</option>
+          <option>会员服务</option>
+        </select>
+      </div>
+      <div>
+        <label class="label">负责人</label>
+        <select class="select">
+          <option>全部</option>
+          <option>陈老师</option>
+          <option>王老师</option>
+          <option>李老师</option>
+        </select>
+      </div>
+      <div>
+        <label class="label">意向</label>
+        <select class="select">
+          <option>全部</option>
+          <option>A 强意向</option>
+          <option>B 中意向</option>
+          <option>C 弱意向</option>
+          <option>D 无意向</option>
+        </select>
+      </div>
+      <div>
+        <label class="label">风险</label>
+        <select class="select">
+          <option>全部</option>
+          <option>正常</option>
+          <option>关注</option>
+          <option>高危</option>
+          <option>流失</option>
+        </select>
+      </div>
+      <div>
+        <label class="label">用户状态</label>
+        <select class="select">
+          <option>全部</option>
+          <option>刚入营</option>
+          <option>高参与</option>
+          <option>开始沉默</option>
+          <option>重新活跃</option>
+          <option>开始咨询</option>
+          <option>犹豫观察</option>
+          <option>高意向</option>
+          <option>已成交</option>
+          <option>稳定学习</option>
+          <option>有流失风险</option>
+        </select>
+      </div>
+      <div>
+        <label class="label">分配状态</label>
+        <select class="select">
+          <option>全部</option>
+          <option>已分配</option>
+          <option>待分配</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button class="btn btn-default">重置</button>
+        <button class="btn btn-primary">🔍 查询</button>
+      </div>
+    </div>
+
+    <!-- 表格 -->
+    <table class="table">
+      <thead>
+        <tr>
+          <th style="width:32px"><input type="checkbox" /></th>
+          <th>学员编号</th>
+          <th>姓名 / 昵称</th>
+          <th>手机号</th>
+          <th>当前阶段</th>
+          <th>负责人</th>
+          <th>意向</th>
+          <th>成交状态</th>
+          <th>用户状态</th>
+          <th>风险</th>
+          <th>标签</th>
+          <th>最近跟进</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td><a href="student-detail.html">S20260308000123</a></td>
+          <td>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle avatar-sm" style="background:#fb7185">张</div>
+              <div><b>张阿姨</b><div class="text-sm text-muted">春暖花开</div></div>
+            </div>
+          </td>
+          <td>138****8889</td>
+          <td><span class="tag tag-primary">训练营</span></td>
+          <td>陈老师</td>
+          <td><span class="tag tag-danger">A 强意向</span></td>
+          <td><span class="tag">未成交</span></td>
+          <td><span class="tag tag-info" style="background:#dbeafe;color:#1d4ed8;border-color:#bfdbfe;">稳定学习</span></td>
+          <td><span class="tag tag-success">正常</span></td>
+          <td><span class="tag tag-info">直播下粉</span><span class="tag tag-warning">强意向</span><span class="tag tag-success" style="font-size:10px;">🤖 连续打卡</span></td>
+          <td>2 小时前</td>
+          <td class="table-actions">
+            <a href="student-detail.html">查看</a>
+            <a href="transfer-create.html">流转</a>
+            <a href="#">编辑</a>
+          </td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td><a href="student-detail.html">S20260308000122</a></td>
+          <td>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle avatar-sm" style="background:#0ea5e9">李</div>
+              <div><b>李大爷</b><div class="text-sm text-muted">青松</div></div>
+            </div>
+          </td>
+          <td>159****6543</td>
+          <td><span class="tag tag-primary">训练营</span></td>
+          <td>陈老师</td>
+          <td><span class="tag tag-warning">B 中意向</span></td>
+          <td><span class="tag tag-success">980 成交</span></td>
+          <td><span class="tag tag-success">高参与</span></td>
+          <td><span class="tag tag-success">正常</span></td>
+          <td><span class="tag">线下活动</span><span class="tag tag-success" style="font-size:10px;">🤖 主动交作业</span></td>
+          <td>昨天 18:23</td>
+          <td class="table-actions">
+            <a href="student-detail.html">查看</a>
+            <a href="transfer-create.html">流转</a>
+            <a href="#">编辑</a>
+          </td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td><a href="student-detail.html">S20260308000118</a></td>
+          <td>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle avatar-sm" style="background:#f59e0b">王</div>
+              <div><b>王婶婶</b><div class="text-sm text-muted">宁静</div></div>
+            </div>
+          </td>
+          <td>186****2218</td>
+          <td><span class="tag tag-success">陪伴营</span></td>
+          <td>王老师</td>
+          <td><span class="tag tag-danger">A 强意向</span></td>
+          <td><span class="tag tag-success">980 成交</span></td>
+          <td><span class="tag tag-warning">开始沉默</span></td>
+          <td><span class="tag tag-warning">关注</span></td>
+          <td><span class="tag tag-purple">转介绍倾向</span></td>
+          <td>3 天前</td>
+          <td class="table-actions">
+            <a href="student-detail.html">查看</a>
+            <span class="text-muted text-sm">（仅只读 · 历史承接）</span>
+          </td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td><a href="student-detail.html">S20260308000089</a></td>
+          <td>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle avatar-sm" style="background:#10b981">刘</div>
+              <div><b>刘阿姨</b><div class="text-sm text-muted">岁月静好</div></div>
+            </div>
+          </td>
+          <td>188****0011</td>
+          <td><span class="tag tag-warning">会员服务</span></td>
+          <td>赵老师</td>
+          <td><span class="tag tag-warning">B 中意向</span></td>
+          <td><span class="tag tag-success">3980 成交</span></td>
+          <td><span class="tag tag-success">稳定学习</span></td>
+          <td><span class="tag tag-success">正常</span></td>
+          <td><span class="tag tag-pink">复购意向</span></td>
+          <td>4 天前</td>
+          <td class="table-actions">
+            <a href="student-detail.html">查看</a>
+          </td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td><a href="student-detail.html">S20260308000077</a></td>
+          <td>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle avatar-sm" style="background:#8b5cf6">陈</div>
+              <div><b>陈奶奶</b><div class="text-sm text-muted">秋日私语</div></div>
+            </div>
+          </td>
+          <td>136****7788</td>
+          <td><span class="tag tag-primary">训练营</span></td>
+          <td>陈老师</td>
+          <td><span class="tag">D 无意向</span></td>
+          <td><span class="tag">未成交</span></td>
+          <td><span class="tag tag-danger">有流失风险</span></td>
+          <td><span class="tag tag-danger">高危</span></td>
+          <td><span class="tag tag-danger">价格敏感</span><span class="tag">家人反对</span><span class="tag tag-danger" style="font-size:10px;">🤖 一周未练习</span></td>
+          <td>5 天前</td>
+          <td class="table-actions">
+            <a href="student-detail.html">查看</a>
+            <a href="transfer-create.html">流转</a>
+            <a href="#">编辑</a>
+          </td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td><a href="student-detail.html">S20260308000056</a></td>
+          <td>
+            <div class="flex items-center gap-2">
+              <div class="avatar-circle avatar-sm" style="background:#ef4444">赵</div>
+              <div><b>赵爷爷</b><div class="text-sm text-muted">老顽童</div></div>
+            </div>
+          </td>
+          <td>137****5544</td>
+          <td><span class="tag tag-primary">训练营</span></td>
+          <td>陈老师</td>
+          <td><span class="tag tag-warning">B 中意向</span></td>
+          <td><span class="tag">未成交</span></td>
+          <td><span class="tag tag-info">犹豫观察</span></td>
+          <td><span class="tag tag-success">正常</span></td>
+          <td><span class="tag tag-info">直播下粉</span></td>
+          <td>1 周前</td>
+          <td class="table-actions">
+            <a href="student-detail.html">查看</a>
+            <a href="transfer-create.html">流转</a>
+            <a href="#">编辑</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <span>共 <b>128</b> 条 · 每页 <select class="select" style="display:inline-block;width:70px;padding:2px 6px;"><option>20</option><option>50</option></select> 条</span>
+      <div class="page-list">
+        <div class="page-item">«</div>
+        <div class="page-item active">1</div>
+        <div class="page-item">2</div>
+        <div class="page-item">3</div>
+        <div class="page-item">4</div>
+        <div class="page-item">5</div>
+        <div class="page-item">»</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

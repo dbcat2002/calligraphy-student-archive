@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>权限分配</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'system-permission', breadcrumb:'<a href="../index.html">原型导航</a> / 系统 / <b>权限分配</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">🛡️ 权限分配</div>
+      <div class="page-subtitle">三层权限模型：功能权限 · 数据范围 · 学员关系权限</div>
+    </div>
+  </div>
+
+  <div class="banner banner-info">
+    <span>💡</span>
+    <div>当前编辑：角色 <b>训练营班主任 (tc_teacher)</b> &nbsp;·&nbsp; 数据范围 <b>OWN_CURRENT + OWN_HISTORY + GRANTED</b></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:280px 1fr;gap:16px">
+
+    <!-- 左：角色列表 -->
+    <div class="card" style="padding:8px">
+      <div style="padding:8px 12px"><b>选择角色</b></div>
+      <div style="display:grid;gap:2px">
+        <div class="menu-item" style="color:var(--gray-700);background:var(--gray-50)">👤 管理员 (56)</div>
+        <div class="menu-item" style="color:var(--gray-700);background:var(--gray-50)">👥 训练营主管 (32)</div>
+        <div class="menu-item active" style="background:var(--primary-50);color:var(--primary-700);border-left:3px solid var(--primary-500);padding-left:9px">🧑‍🏫 训练营班主任 (22)</div>
+        <div class="menu-item" style="color:var(--gray-700);background:var(--gray-50)">👥 陪伴营主管 (32)</div>
+        <div class="menu-item" style="color:var(--gray-700);background:var(--gray-50)">🧑‍🏫 陪伴营班主任 (22)</div>
+        <div class="menu-item" style="color:var(--gray-700);background:var(--gray-50)">👥 会员服务主管 (32)</div>
+        <div class="menu-item" style="color:var(--gray-700);background:var(--gray-50)">🧑‍🏫 会员服务班主任 (22)</div>
+      </div>
+    </div>
+
+    <!-- 右：权限点树 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">权限点 · 训练营班主任</div>
+        <div class="flex gap-2">
+          <button class="btn btn-default btn-sm">全选</button>
+          <button class="btn btn-default btn-sm">全不选</button>
+          <button class="btn btn-primary btn-sm">💾 保存</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="label">数据范围 (DataScope)</label>
+        <div class="flex gap-2" style="flex-wrap:wrap">
+          <label class="checkbox" style="border:1px solid var(--gray-300);padding:6px 10px;border-radius:6px"><input type="checkbox" /> ALL（全部）</label>
+          <label class="checkbox" style="border:1px solid var(--gray-300);padding:6px 10px;border-radius:6px"><input type="checkbox" /> TEAM_MANAGED（管理范围）</label>
+          <label class="checkbox" style="border:1px solid var(--primary-500);padding:6px 10px;border-radius:6px;background:var(--primary-50)"><input type="checkbox" checked /> OWN_CURRENT（本人当前）</label>
+          <label class="checkbox" style="border:1px solid var(--primary-500);padding:6px 10px;border-radius:6px;background:var(--primary-50)"><input type="checkbox" checked /> OWN_HISTORY（历史承接）</label>
+          <label class="checkbox" style="border:1px solid var(--primary-500);padding:6px 10px;border-radius:6px;background:var(--primary-50)"><input type="checkbox" checked /> GRANTED（被授权）</label>
+          <label class="checkbox" style="border:1px solid var(--gray-300);padding:6px 10px;border-radius:6px"><input type="checkbox" /> CREATED_BY_ME（本人创建）</label>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="perm-tree">
+        <div class="perm-node root mb-2"><label class="checkbox"><input type="checkbox" checked /> <b>👥 学员模块（9）</b></label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> student:view · 查看学员</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> student:create · 新建学员</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> student:update · 修改学员</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" /> student:update_team · 调整团队（仅主管）</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" /> student:delete · 删除学员（仅管理员）</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> student:import · 批量导入</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> student:export · 导出</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> student:tag · 打标签</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" /> student:assign_unassigned · 待分配池分配（仅主管）</label></div>
+
+        <div class="perm-node root mb-2 mt-3"><label class="checkbox"><input type="checkbox" checked /> <b>📨 流转模块（7）</b></label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> transfer:view</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> transfer:create · 发起流转</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> transfer:accept · 接收流转</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> transfer:reject · 退回流转</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> transfer:cancel · 取消（自己的）</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" /> transfer:supervisor_assign · 主管分配</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" /> transfer:admin_force · 强制流转（仅管理员）</label></div>
+
+        <div class="perm-node root mb-2 mt-3"><label class="checkbox"><input type="checkbox" checked /> <b>💬 聊天模块（4）</b></label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> chat:view</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> chat:import · 导入聊天</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> chat:download_template</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> chat:mark_important · 标重点</label></div>
+
+        <div class="perm-node root mb-2 mt-3"><label class="checkbox"><input type="checkbox" checked /> <b>💰 订单 / 商机（6）</b></label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> order:view / order:create / order:update</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> opportunity:view / opportunity:create / opportunity:update</label></div>
+
+        <div class="perm-node root mb-2 mt-3"><label class="checkbox"><input type="checkbox" /> <b>⚙️ 系统模块（13）</b></label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" /> user / role / permission / team / supervisor / grant / disable</label></div>
+
+        <div class="perm-node root mb-2 mt-3"><label class="checkbox"><input type="checkbox" checked /> <b>📜 日志（3）</b></label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" /> log:view_all（管理员）</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" /> log:view_team（主管）</label></div>
+        <div class="perm-node"><label class="checkbox"><input type="checkbox" checked /> log:view_self（本人）</label></div>
+      </div>
+
+      <div class="banner banner-warning mt-4">
+        <span>⚠️</span><div>修改角色权限将影响所有该角色的用户，立即生效。所有修改都会写入操作日志（before/after 完整 diff）。</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+</body>
+</html>

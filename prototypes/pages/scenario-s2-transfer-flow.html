@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>S2 · 流转全流程 T0→T3 步进</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+.t-step {
+  display:flex; align-items:center; gap: 16px;
+  background:#fff; padding:16px; border-radius: var(--radius-lg);
+  margin-bottom: 16px; cursor:pointer; border: 2px solid transparent;
+}
+.t-step.active { border-color: var(--primary-500); background: linear-gradient(90deg,#eef2ff,#fff); }
+.t-step .t-num {
+  width:48px;height:48px;border-radius:50%;background:var(--gray-200);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;
+  flex-shrink:0;
+}
+.t-step.active .t-num { background:var(--primary-600);color:#fff;}
+.t-step.done .t-num { background: var(--success); color:#fff; }
+.t-step .t-info { flex:1 }
+.t-step .t-title { font-weight:600; color:var(--gray-900); }
+.t-step .t-desc { font-size:12.5px; color: var(--gray-600); }
+.role-card { background:#fff;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);}
+.role-card-h { padding:10px 14px;color:#fff;font-weight:600;font-size:13px;}
+.role-card-h.admin { background:linear-gradient(90deg,#2563eb,#4338ca);}
+.role-card-h.a { background:linear-gradient(90deg,#059669,#10b981);}
+.role-card-h.b { background:linear-gradient(90deg,#7c3aed,#a855f7);}
+.role-card-h.readonly { background:linear-gradient(90deg,#d97706,#f59e0b);}
+.role-card-b { padding:14px;font-size:12.5px;line-height:1.7;color:var(--gray-700);min-height:170px;}
+.k { color:var(--gray-500); display:inline-block; min-width:80px; }
+.v { color:var(--gray-900); font-weight:500; }
+.changed { background: #fef3c7; padding: 1px 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="main" style="max-width:1600px;margin:0 auto;padding:24px;">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">🔴 场景 S2 · 流转全流程（P0 核心）</div>
+      <div class="page-subtitle">学员 张阿姨 从 陈老师（训练营） → 王老师（陪伴营）的完整流转 · 把状态变化、数据库变化、视图变化用同一组数据贯穿</div>
+    </div>
+    <a href="../index.html" class="btn btn-default">← 返回原型导航</a>
+  </div>
+
+  <!-- 步进器 -->
+  <div class="card mb-4">
+    <div class="card-title mb-3">⏱️ 时间步进器（点击切换时间点）</div>
+
+    <div class="t-step done">
+      <div class="t-num">T0</div>
+      <div class="t-info">
+        <div class="t-title">陈老师在学员详情页 点击"发起流转"按钮</div>
+        <div class="t-desc">学员归属仍为陈老师 · 流转单尚未创建 · 14:30:42 创建草稿（draft）</div>
+      </div>
+    </div>
+
+    <div class="t-step done">
+      <div class="t-num">T1</div>
+      <div class="t-info">
+        <div class="t-title">陈老师 提交流转 (draft → pending) · 13:45:08</div>
+        <div class="t-desc">王老师收到待办通知 · 学员归属仍为陈老师 · 此时数据库 stu_transfer.status=pending</div>
+      </div>
+    </div>
+
+    <div class="t-step active">
+      <div class="t-num">T2</div>
+      <div class="t-info">
+        <div class="t-title">王老师 接收流转 (pending → accepted) · 14:32:11 ⭐ 核心事务</div>
+        <div class="t-desc">学员归属变化、stage_history、owner_history、log_operation 同事务原子写入 · 三角色视图同时刷新</div>
+      </div>
+    </div>
+
+    <div class="t-step">
+      <div class="t-num">T3</div>
+      <div class="t-info">
+        <div class="t-title">王老师 在新负责人身份下 添加 1 条服务记录</div>
+        <div class="t-desc">陈老师视角看不到这条新记录（有限只读边界）· 王老师视角可见</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 三角色视图 (T2 时刻) -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px" class="mt-4 mb-4">
+    <div class="role-card">
+      <div class="role-card-h readonly">⚠️ 陈老师视角（原负责人 · T2 后）</div>
+      <div class="role-card-b">
+        顶部黄条："此学员已于 2026-05-09 14:32 流转给 王老师，您处于历史只读视图"<br><br>
+        <span class="k">编辑按钮</span> <span class="v" style="color:var(--danger)">✗ 隐藏</span><br>
+        <span class="k">服务记录</span> <span class="v">只能看自己时段（18 条）</span><br>
+        <span class="k">聊天</span> <span class="v">只能看 owner_history 时段</span><br>
+        <span class="k">手机号</span> <span class="v">13****8889（脱敏）</span><br><br>
+        <a href="scenario-s3-readonly.html" class="text-sm">→ 进入 S3 详细查看有限只读视图</a>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-card-h a">✓ 王老师视角（新承接人 · T2 后）</div>
+      <div class="role-card-b">
+        顶部绿条："您已成为该学员的负责人"<br><br>
+        <span class="k">编辑按钮</span> <span class="v" style="color:var(--success)">✓ 可用</span><br>
+        <span class="k">服务记录</span> <span class="v">完整 23 条历史 + 可新增</span><br>
+        <span class="k">聊天</span> <span class="v">完整 523 条历史可见</span><br>
+        <span class="k">手机号</span> <span class="v">138****8889（明文）</span><br>
+        <span class="k">流转历史</span> <span class="v">能看到完整流转单</span><br>
+        <span class="k">下一步</span> <span class="v">第 1 周安排 1v1（系统已提示）</span>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-card-h b">👥 王主管视角（陪伴营主管 · T2 后）</div>
+      <div class="role-card-b">
+        顶部紫条："您下属新承接学员 1 名"<br><br>
+        归属图谱已更新：<br>
+        <span class="k">学员</span> <span class="v">张阿姨</span><br>
+        <span class="k">阶段</span> <span class="v">陪伴营</span><br>
+        <span class="k">负责人</span> <span class="v">王老师（您的下属）</span><br>
+        <span class="k">主管</span> <span class="v">您（刘主管）</span><br><br>
+        团队总数 +1，本月承接 +1
+      </div>
+    </div>
+  </div>
+
+  <!-- 数据流面板 -->
+  <div class="card mt-4">
+    <div class="card-title mb-3">📊 T2 时刻 · 数据库变化（核心事务原子提交）</div>
+    <div class="two-col">
+      <div class="dataflow">
+        <div class="h">📋 stu_transfer (流转单)</div>
+        <span class="key">id</span>: T20260509004
+        <br><span class="key">status</span>: <span class="del">pending</span> → <span class="add">accepted</span>
+        <br><span class="key">accepted_at</span>: <span class="add">2026-05-09 14:32:11</span>
+        <br>
+        <br><div class="h">🔄 stu_owner_history (归属历史)</div>
+        <span class="del">~ #304 (owner=101 陈老师)</span>
+        <br>&nbsp;&nbsp;<span class="key">ended_at</span>: <span class="add">2026-05-09 14:32:11</span>
+        <br>
+        <br><span class="add">+ #305 (新增)</span>
+        <br>&nbsp;&nbsp;<span class="key">student_id</span>: 1001
+        <br>&nbsp;&nbsp;<span class="key">owner_id</span>: <span class="add">102</span> (王老师)
+        <br>&nbsp;&nbsp;<span class="key">supervisor_id</span>: <span class="add">202</span> (刘主管)
+        <br>&nbsp;&nbsp;<span class="key">team_id</span>: <span class="add">2</span> (陪伴营)
+        <br>&nbsp;&nbsp;<span class="key">stage</span>: <span class="add">companion_camp</span>
+        <br>&nbsp;&nbsp;<span class="key">started_at</span>: 2026-05-09 14:32:11
+        <br>&nbsp;&nbsp;<span class="key">source_type</span>: <span class="add">transfer</span>
+        <br>&nbsp;&nbsp;<span class="key">source_ref_id</span>: T20260509004
+      </div>
+
+      <div class="dataflow">
+        <div class="h">📚 stu_stage_history (跨阶段)</div>
+        <span class="del">~ #88 (stage=training_camp) ended_at=now</span>
+        <br><span class="add">+ #89 (stage=companion_camp) started_at=now</span>
+        <br>
+        <br><div class="h">👤 stu_student (主表)</div>
+        <span class="key">current_owner_id</span>: <span class="del">101</span> → <span class="add">102</span>
+        <br><span class="key">current_supervisor_id</span>: <span class="del">201</span> → <span class="add">202</span>
+        <br><span class="key">current_team_id</span>: <span class="del">1</span> → <span class="add">2</span>
+        <br><span class="key">current_stage</span>: <span class="del">training_camp</span> → <span class="add">companion_camp</span>
+        <br><span class="key">deal_status</span>: <span class="del">none</span> → <span class="add">deal_980</span>
+        <br>
+        <br><div class="h">📜 log_operation</div>
+        <span class="add">+ #5021</span>
+        <br>&nbsp;&nbsp;<span class="key">action</span>: transfer_accept
+        <br>&nbsp;&nbsp;<span class="key">operator</span>: 王老师
+        <br>&nbsp;&nbsp;<span class="key">before/after</span>: 上述全部 diff
+      </div>
+    </div>
+
+    <div class="banner banner-success mt-3">
+      <span>✓</span>
+      <div>以上 4 张表的所有变更都在<b>同一个 @Transactional 事务</b>内完成。任何一步失败，全部回滚。这是"接收流转"接口最关键的代码段，详见 DEVELOPMENT.md 第 6.5.2 节。</div>
+    </div>
+  </div>
+
+  <!-- 状态机图 -->
+  <div class="card mt-4">
+    <div class="card-title mb-3">🔄 流转状态机（5 状态 + 6 转移）</div>
+    <div style="display:flex;justify-content:center;gap:30px;align-items:center;flex-wrap:wrap;padding:20px;background:var(--gray-50);border-radius:8px;">
+      <div style="text-align:center">
+        <div style="width:80px;height:80px;border-radius:50%;background:var(--gray-300);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto 6px;">DRAFT</div>
+        <div class="text-sm">草稿</div>
+      </div>
+      <div style="text-align:center;font-size:18px;color:var(--gray-400)">
+        →<br><span class="text-sm">submit</span>
+      </div>
+      <div style="text-align:center">
+        <div style="width:80px;height:80px;border-radius:50%;background:var(--warning);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto 6px;font-size:13px;">PENDING</div>
+        <div class="text-sm">待接收</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:center;font-size:18px;color:var(--gray-400)">
+        <span>→ <span class="text-sm">accept</span></span>
+        <span>→ <span class="text-sm">reject</span></span>
+        <span>→ <span class="text-sm">cancel</span></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:center">
+        <div style="text-align:center">
+          <div style="width:80px;height:80px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto 6px;font-size:12px;">ACCEPTED</div>
+          <div class="text-sm">已接收（终态）</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:80px;height:80px;border-radius:50%;background:var(--danger);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto 6px;font-size:12px;">REJECTED</div>
+          <div class="text-sm">已退回（终态）</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:80px;height:80px;border-radius:50%;background:var(--gray-500);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto 6px;font-size:11px;">CANCELLED</div>
+          <div class="text-sm">已取消（终态）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- T3 -->
+  <div class="card mt-4">
+    <div class="card-title mb-3">⏱️ T3 时刻 · 王老师添加新服务记录</div>
+    <div class="two-col">
+      <div>
+        <h4 class="mb-2">王老师视角 ✓</h4>
+        <div class="timeline">
+          <div class="timeline-item success">
+            <div class="timeline-time">2026-05-09 15:00（刚刚）</div>
+            <div class="timeline-title">王老师 · 1v1 视频沟通确认</div>
+            <div class="timeline-desc">已与张阿姨约定周六 15:00 视频沟通 · 重点调整握笔姿势</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">2026-05-09 12:23 · 陈老师</div>
+            <div class="timeline-title">学员表达对 980 套餐的兴趣</div>
+            <div class="timeline-desc">[流转前的历史记录]</div>
+          </div>
+        </div>
+        <div class="text-sm text-success">看到全部 24 条记录 · 包含流转前后</div>
+      </div>
+      <div>
+        <h4 class="mb-2">陈老师视角 ⚠️ 有限只读</h4>
+        <div class="banner banner-warning">
+          <span>👁️</span>
+          <div>流转后 1 条新增记录<b>不可见</b></div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item muted">
+            <div class="timeline-time">2026-05-09 14:32</div>
+            <div class="timeline-title">— 流转分隔线 —</div>
+            <div class="timeline-desc">您已转为历史只读 · 流转后的数据不可见</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">2026-05-09 12:23 · 陈老师</div>
+            <div class="timeline-title">学员表达对 980 套餐的兴趣</div>
+            <div class="timeline-desc">[您承接期间的记录 · 18 条]</div>
+          </div>
+        </div>
+        <div class="text-sm text-warning">仅自己时段 18 条 · 流转后 1 条不可见</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

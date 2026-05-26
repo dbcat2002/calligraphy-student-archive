@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>操作日志</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'log-operation', breadcrumb:'<a href="../index.html">原型导航</a> / 审计 / <b>操作日志</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">📜 操作日志（log_operation）</div>
+      <div class="page-subtitle">所有关键动作 before/after diff · 不可抵赖 · 数据范围由角色决定</div>
+    </div>
+    <button class="btn btn-default">📤 导出</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active">📜 操作日志</div>
+    <div class="tab">🔑 登录日志</div>
+  </div>
+
+  <div class="filter-bar">
+    <div><label class="label">操作人</label><select class="select"><option>全部</option><option>陈老师</option><option>王老师</option></select></div>
+    <div><label class="label">对象类型</label><select class="select"><option>全部</option><option>student</option><option>transfer</option><option>chat</option><option>role</option><option>user</option><option>team</option><option>grant</option></select></div>
+    <div><label class="label">动作</label><select class="select"><option>全部</option><option>create</option><option>update</option><option>delete</option><option>transfer_submit</option><option>transfer_accept</option><option>transfer_reject</option></select></div>
+    <div><label class="label">时间范围</label><input class="input" placeholder="近 7 天" /></div>
+    <div><label class="label">关键词</label><input class="input" placeholder="对象 ID / IP / 备注" /></div>
+    <div><label class="label">是否成功</label><select class="select"><option>全部</option><option>成功</option><option>失败</option></select></div>
+    <div class="filter-actions"><button class="btn btn-primary">🔍 查询</button></div>
+  </div>
+
+  <table class="table">
+    <thead><tr><th>请求 ID</th><th>操作人</th><th>动作</th><th>对象</th><th>对象 ID</th><th>结果</th><th>IP</th><th>时间</th><th>操作</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code style="font-size:11px">a3f4...c7e1</code></td>
+        <td>王老师 (teacher_b)</td>
+        <td><span class="tag tag-success">transfer_accept</span></td>
+        <td>transfer</td>
+        <td>T20260509004</td>
+        <td><span class="tag tag-success">成功</span></td>
+        <td>10.0.1.22</td>
+        <td>05-09 14:32:11</td>
+        <td class="table-actions"><a href="#">查看 diff</a></td>
+      </tr>
+      <tr>
+        <td><code style="font-size:11px">b8c2...4f33</code></td>
+        <td>陈老师 (teacher_a)</td>
+        <td><span class="tag tag-info">transfer_submit</span></td>
+        <td>transfer</td>
+        <td>T20260509004</td>
+        <td><span class="tag tag-success">成功</span></td>
+        <td>10.0.1.45</td>
+        <td>05-09 13:45:08</td>
+        <td class="table-actions"><a href="#">查看 diff</a></td>
+      </tr>
+      <tr>
+        <td><code style="font-size:11px">c1e7...9d22</code></td>
+        <td>李管理员 (admin)</td>
+        <td><span class="tag">import_finish</span></td>
+        <td>student</td>
+        <td>batch IB202605090001</td>
+        <td><span class="tag tag-success">成功</span></td>
+        <td>192.168.1.10</td>
+        <td>05-09 14:18:32</td>
+        <td class="table-actions"><a href="#">查看</a></td>
+      </tr>
+      <tr>
+        <td><code style="font-size:11px">d4a9...bb12</code></td>
+        <td>陈老师</td>
+        <td><span class="tag tag-warning">update</span></td>
+        <td>student</td>
+        <td><a href="student-detail.html">S20260308000123</a></td>
+        <td><span class="tag tag-success">成功</span></td>
+        <td>10.0.1.45</td>
+        <td>05-09 12:23:55</td>
+        <td class="table-actions"><a href="#">查看 diff</a></td>
+      </tr>
+      <tr>
+        <td><code style="font-size:11px">e6f0...11a4</code></td>
+        <td>李管理员</td>
+        <td><span class="tag tag-purple">role_perm_change</span></td>
+        <td>role</td>
+        <td>tc_teacher</td>
+        <td><span class="tag tag-success">成功</span></td>
+        <td>192.168.1.10</td>
+        <td>05-09 09:15:00</td>
+        <td class="table-actions"><a href="#">查看 diff</a></td>
+      </tr>
+      <tr>
+        <td><code style="font-size:11px">f7b3...22c5</code></td>
+        <td>陈老师</td>
+        <td><span class="tag tag-warning">mark_important</span></td>
+        <td>chat_message</td>
+        <td>#48823</td>
+        <td><span class="tag tag-success">成功</span></td>
+        <td>10.0.1.45</td>
+        <td>05-09 10:25:00</td>
+        <td class="table-actions"><a href="#">查看</a></td>
+      </tr>
+      <tr style="background:#fef2f2">
+        <td><code style="font-size:11px">g8d2...5a76</code></td>
+        <td>张老师 (teacher_c)</td>
+        <td><span class="tag tag-danger">update</span></td>
+        <td>student</td>
+        <td>S20260308000999</td>
+        <td><span class="tag tag-danger">失败 4031</span></td>
+        <td>10.0.1.78</td>
+        <td>05-09 09:42:00</td>
+        <td class="table-actions"><a href="#">查看</a></td>
+      </tr>
+      <tr>
+        <td><code style="font-size:11px">h9e4...6b87</code></td>
+        <td>李管理员</td>
+        <td><span class="tag tag-purple">supervisor_change</span></td>
+        <td>org_supervisor_member</td>
+        <td>陈老师 主管 → 王主管</td>
+        <td><span class="tag tag-success">成功</span></td>
+        <td>192.168.1.10</td>
+        <td>04-15 14:32:00</td>
+        <td class="table-actions"><a href="#">查看 diff</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- diff 示例（展开效果） -->
+  <div class="card mt-4">
+    <div class="card-title mb-3">🔍 diff 示例（点击日志查看）</div>
+    <div class="dataflow">
+      <div class="h">📜 log_operation #5021</div>
+      <span class="key">request_id</span>: a3f4-...-c7e1
+      <br><span class="key">operator</span>: 王老师 (teacher_b, id=12)
+      <br><span class="key">action</span>: transfer_accept
+      <br><span class="key">target</span>: transfer / T20260509004
+      <br><span class="key">ip</span>: 10.0.1.22 · <span class="key">ua</span>: Chrome 122 / macOS
+      <br><span class="key">created_at</span>: 2026-05-09 14:32:11
+      <br>
+      <br><span class="h">─── before_data ───</span>
+      <br>{
+      <br>&nbsp;&nbsp;<span class="key">"transfer.status"</span>: <span class="del">"pending"</span>,
+      <br>&nbsp;&nbsp;<span class="key">"student.current_owner_id"</span>: <span class="del">101</span>,
+      <br>&nbsp;&nbsp;<span class="key">"student.current_supervisor_id"</span>: <span class="del">201</span>,
+      <br>&nbsp;&nbsp;<span class="key">"student.current_team_id"</span>: <span class="del">1</span>,
+      <br>&nbsp;&nbsp;<span class="key">"student.current_stage"</span>: <span class="del">"training_camp"</span>
+      <br>}
+      <br>
+      <br><span class="h">─── after_data ───</span>
+      <br>{
+      <br>&nbsp;&nbsp;<span class="key">"transfer.status"</span>: <span class="add">"accepted"</span>,
+      <br>&nbsp;&nbsp;<span class="key">"transfer.accepted_at"</span>: <span class="add">"2026-05-09T14:32:11"</span>,
+      <br>&nbsp;&nbsp;<span class="key">"student.current_owner_id"</span>: <span class="add">102</span>,
+      <br>&nbsp;&nbsp;<span class="key">"student.current_supervisor_id"</span>: <span class="add">202</span>,
+      <br>&nbsp;&nbsp;<span class="key">"student.current_team_id"</span>: <span class="add">2</span>,
+      <br>&nbsp;&nbsp;<span class="key">"student.current_stage"</span>: <span class="add">"companion_camp"</span>
+      <br>}
+    </div>
+  </div>
+
+</main>
+</div>
+</body>
+</html>

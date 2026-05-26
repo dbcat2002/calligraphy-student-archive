@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>待分配池</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'student-unassigned', breadcrumb:'<a href="../index.html">原型导航</a> / 学员 / <b>待分配池</b>'});</script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <header class="header" id="header"></header>
+  <main class="main">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">📦 待分配池（场景 S6）</div>
+        <div class="page-subtitle">团队：训练营 · 共 <b>142</b> 人 · 主管批量分配给班主任</div>
+      </div>
+    </div>
+
+    <div class="banner banner-info">
+      <span>💡</span>
+      <div>仅当前主管下属班主任可被选为接收人，跨团队不可。分配后该学员立即从池中消失，并写入 owner_history（source_type=supervisor_assign）。</div>
+    </div>
+
+    <!-- 筛选 -->
+    <div class="filter-bar">
+      <div>
+        <label class="label">期数</label>
+        <select class="select"><option>全部</option><option>2026年6月第1期</option><option>2026年5月第2期</option></select>
+      </div>
+      <div>
+        <label class="label">来源渠道</label>
+        <select class="select"><option>全部</option><option>抖音直播</option><option>线下活动</option></select>
+      </div>
+      <div>
+        <label class="label">导入批次</label>
+        <select class="select"><option>全部</option><option>IB202605090001</option><option>IB202605080003</option></select>
+      </div>
+      <div>
+        <label class="label">导入时间</label>
+        <input class="input" placeholder="2026-05-01 至 2026-05-09" />
+      </div>
+      <div>
+        <label class="label">关键词</label>
+        <input class="input" placeholder="姓名 / 昵称 / 手机号" />
+      </div>
+      <div class="filter-actions">
+        <button class="btn btn-primary">🔍 查询</button>
+      </div>
+    </div>
+
+    <!-- 批量操作条 -->
+    <div class="card mb-4" style="background:linear-gradient(90deg,#eef2ff,#f5f3ff);">
+      <div class="flex items-center gap-3">
+        <div style="font-size:14px"><b>已选 23 / 142</b></div>
+        <div style="border-left:1px solid var(--gray-300);height:24px;"></div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm">分配给班主任：</span>
+          <select class="select" style="width:200px">
+            <option>请选择</option>
+            <option>陈老师 (teacher_a) · 当前 32 名学员</option>
+            <option>张老师 (teacher_b) · 当前 28 名学员</option>
+            <option>李老师 (teacher_c) · 当前 35 名学员</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm">分配比例：</span>
+          <label class="checkbox"><input type="radio" name="dist" checked /> 平均分配</label>
+          <label class="checkbox"><input type="radio" name="dist" /> 仅给该班主任</label>
+        </div>
+        <div style="margin-left:auto" class="flex gap-2">
+          <button class="btn btn-default btn-sm">取消选择</button>
+          <button class="btn btn-primary">⚡ 立即分配 23 人</button>
+        </div>
+      </div>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th style="width:32px"><input type="checkbox" checked /></th>
+          <th>学员姓名</th>
+          <th>微信昵称</th>
+          <th>手机号</th>
+          <th>城市</th>
+          <th>年龄段</th>
+          <th>来源渠道</th>
+          <th>期数</th>
+          <th>导入批次</th>
+          <th>导入时间</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#eef2ff">
+          <td><input type="checkbox" checked /></td>
+          <td><b>张阿姨</b></td><td>春暖花开</td><td>138****8889</td>
+          <td>北京</td><td>56-60</td><td>抖音直播</td><td>2026年6月第1期</td>
+          <td><a href="#">IB202605090001</a></td><td>05-09 10:23</td>
+        </tr>
+        <tr style="background:#eef2ff">
+          <td><input type="checkbox" checked /></td>
+          <td><b>李大爷</b></td><td>青松</td><td>159****6543</td>
+          <td>上海</td><td>61-65</td><td>线下活动</td><td>2026年6月第1期</td>
+          <td><a href="#">IB202605090001</a></td><td>05-09 10:23</td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td><b>王婶婶</b></td><td>宁静</td><td>186****2218</td>
+          <td>广州</td><td>56-60</td><td>转介绍</td><td>2026年6月第1期</td>
+          <td><a href="#">IB202605090001</a></td><td>05-09 10:23</td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td><b>刘阿姨</b></td><td>岁月静好</td><td>188****0011</td>
+          <td>深圳</td><td>50-55</td><td>抖音直播</td><td>2026年6月第1期</td>
+          <td><a href="#">IB202605090001</a></td><td>05-09 10:23</td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td><b>陈奶奶</b></td><td>秋日私语</td><td>136****7788</td>
+          <td>成都</td><td>66+</td><td>抖音直播</td><td>2026年6月第1期</td>
+          <td><a href="#">IB202605090001</a></td><td>05-09 10:23</td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td><b>赵爷爷</b></td><td>老顽童</td><td>137****5544</td>
+          <td>北京</td><td>61-65</td><td>线下活动</td><td>2026年5月第2期</td>
+          <td><a href="#">IB202605080003</a></td><td>05-08 14:50</td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td><b>钱阿姨</b></td><td>清风明月</td><td>189****3322</td>
+          <td>杭州</td><td>56-60</td><td>抖音直播</td><td>2026年5月第2期</td>
+          <td><a href="#">IB202605080003</a></td><td>05-08 14:50</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <span>共 <b>142</b> 条 · 已选 23 条</span>
+      <div class="page-list">
+        <div class="page-item active">1</div>
+        <div class="page-item">2</div>
+        <div class="page-item">3</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>聊天记录导入</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'chat-import', breadcrumb:'<a href="../index.html">原型导航</a> / 聊天 / <b>聊天记录导入</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">💬 聊天记录导入</div>
+      <div class="page-subtitle">Excel 流式上传 → 异步解析 → 学员/员工匹配 → 双重去重 → 入库</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title mb-4">📥 上传文件</div>
+      <div style="border:2px dashed var(--gray-300);border-radius:8px;padding:32px;text-align:center;background:var(--gray-50);">
+        <div style="font-size:32px;opacity:.5;">📁</div>
+        <div style="margin:8px 0 4px;">将聊天记录 Excel 拖到此处，或<a href="#">点击上传</a></div>
+        <div class="text-sm text-muted">支持 .xlsx 单文件最大 50MB · 单次最多 10 万条消息</div>
+      </div>
+      <div class="banner banner-info mt-4">
+        <span>ℹ️</span>
+        <div>上传后立即返回批次号，解析<b>异步进行</b>，可在"批次列表"实时查看进度。一期仅处理 text 类型，其他类型字段保留但 UI 显示"暂不支持"。</div>
+      </div>
+
+      <button class="btn btn-default mt-3">⬇️ 下载聊天记录模板</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title mb-3">⚙️ 导入流程说明</div>
+      <ol style="padding-left:20px;line-height:2;">
+        <li>上传 → 落地文件 → 创建 chat_import_batch (status=parsing)</li>
+        <li>异步线程消费：EasyExcel 流式读取，每 1000 行一批</li>
+        <li>每批：
+          <ul style="padding-left:20px">
+            <li>学员匹配：external_customer_id &gt; phone &gt; wechat_id</li>
+            <li>员工匹配：account → user_id</li>
+            <li>计算 content_hash (SHA-256)</li>
+            <li>双重去重：external_message_id + content_hash</li>
+            <li>批量 insert chat_message（每 1000 一事务）</li>
+          </ul>
+        </li>
+        <li>失败行写 chat_import_error</li>
+        <li>完成更新 batch.status=done + 三个计数</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- 批次列表 -->
+  <div class="card mt-4">
+    <div class="card-header">
+      <div class="card-title">📜 历史批次</div>
+      <div class="flex gap-2">
+        <select class="select" style="width:140px"><option>全部状态</option><option>解析中</option><option>已完成</option><option>失败</option></select>
+        <button class="btn btn-primary btn-sm">🔍 查询</button>
+      </div>
+    </div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>批次号</th><th>文件名</th><th>总数</th><th>成功</th><th>重复</th><th>失败</th><th>状态</th><th>操作人</th><th>开始时间</th><th>耗时</th><th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>CB202605090002</td>
+          <td>2026年5月-王老师对话.xlsx</td>
+          <td>4,832</td>
+          <td class="text-success">4,756</td>
+          <td class="text-warning">53</td>
+          <td class="text-danger">23</td>
+          <td><span class="tag tag-success">已完成</span></td>
+          <td>陈老师</td>
+          <td>05-09 09:08</td>
+          <td>3m 42s</td>
+          <td class="table-actions"><a href="#">查看</a><a href="#">错误明细</a></td>
+        </tr>
+        <tr>
+          <td>CB202605090001</td>
+          <td>2026年4月-训练营全量.xlsx</td>
+          <td>87,442</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>
+            <span class="tag tag-warning">解析中 65%</span>
+            <div style="height:4px;background:var(--gray-100);border-radius:2px;margin-top:4px;width:100px;"><div style="width:65%;height:100%;background:var(--warning);border-radius:2px;"></div></div>
+          </td>
+          <td>李管理员</td>
+          <td>05-09 08:20</td>
+          <td>—</td>
+          <td class="table-actions"><a href="#">查看进度</a></td>
+        </tr>
+        <tr>
+          <td>CB202605080007</td>
+          <td>陪伴营对话-5月8日.xlsx</td>
+          <td>2,431</td>
+          <td class="text-success">2,410</td>
+          <td class="text-warning">12</td>
+          <td class="text-danger">9</td>
+          <td><span class="tag tag-success">已完成</span></td>
+          <td>王老师</td>
+          <td>05-08 17:50</td>
+          <td>1m 23s</td>
+          <td class="table-actions"><a href="#">查看</a></td>
+        </tr>
+        <tr>
+          <td>CB202605080003</td>
+          <td>会员服务-5月.xlsx</td>
+          <td>523</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="tag tag-danger">失败</span></td>
+          <td>赵老师</td>
+          <td>05-08 11:00</td>
+          <td>—</td>
+          <td class="table-actions"><a href="#">查看原因</a><a href="#">重试</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+</div>
+</body>
+</html>

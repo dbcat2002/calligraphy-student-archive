@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>主管成员关系</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'system-supervisor', breadcrumb:'<a href="../index.html">原型导航</a> / 组织 / <b>主管成员关系</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">🔗 主管成员关系</div>
+      <div class="page-subtitle">每位班主任同时只能有 1 个 active 主管 · 切换主管自动同步学员的 supervisor</div>
+    </div>
+    <button class="btn btn-primary">➕ 分配主管关系</button>
+  </div>
+
+  <div class="two-col">
+    <!-- 左：当前关系树 -->
+    <div class="card">
+      <div class="card-title mb-3">📊 当前关系树（active）</div>
+      <div style="font-size:13.5px">
+        <div style="padding:8px 0">
+          <b>🏕️ 训练营</b>
+          <div style="padding-left:24px;margin-top:8px">
+            <div style="padding:6px 0;border-left:2px solid var(--primary-300);padding-left:12px;margin-left:8px">
+              👥 <b>王主管</b> <span class="text-muted">(sup_tc)</span>
+              <div style="padding-left:24px;margin-top:6px">
+                <div>🧑‍🏫 陈老师 (teacher_a) <span class="tag tag-info">32 学员</span></div>
+                <div>🧑‍🏫 张老师 (teacher_c) <span class="tag tag-info">35 学员</span></div>
+                <div>🧑‍🏫 李老师 (teacher_d) <span class="tag tag-info">28 学员</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div style="padding:8px 0">
+          <b>🌿 陪伴营</b>
+          <div style="padding-left:24px;margin-top:8px">
+            <div style="padding:6px 0;border-left:2px solid var(--success);padding-left:12px;margin-left:8px">
+              👥 <b>刘主管</b> <span class="text-muted">(sup_cc)</span>
+              <div style="padding-left:24px;margin-top:6px">
+                <div>🧑‍🏫 王老师 (teacher_b) <span class="tag tag-info">28 学员</span></div>
+                <div>🧑‍🏫 周老师 (teacher_e) <span class="tag tag-info">22 学员</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div style="padding:8px 0">
+          <b>💎 会员服务</b>
+          <div style="padding-left:24px;margin-top:8px">
+            <div style="padding:6px 0;border-left:2px solid var(--warning);padding-left:12px;margin-left:8px">
+              👥 <b>赵主管</b> <span class="text-muted">(sup_ms)</span>
+              <div style="padding-left:24px;margin-top:6px">
+                <div>🧑‍🏫 钱老师 (teacher_f)</div>
+                <div>🧑‍🏫 孙老师 (teacher_g)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：变更历史 -->
+    <div class="card">
+      <div class="card-title mb-3">📜 关系变更历史</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">2026-04-15 14:32 · 李管理员操作</div>
+          <div class="timeline-title">陈老师 主管 张主管 → 王主管</div>
+          <div class="timeline-desc">变更原因：张主管调岗会员服务团队 · 同事务关闭旧记录 + 新建 + 同步学员主管字段 32 条</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">2026-03-20 10:15 · 李管理员操作</div>
+          <div class="timeline-title">王老师 主管 王主管 → 刘主管</div>
+          <div class="timeline-desc">变更原因：王老师转入陪伴营 · 同步学员主管字段 28 条</div>
+        </div>
+        <div class="timeline-item muted">
+          <div class="timeline-time">2026-02-10 09:00</div>
+          <div class="timeline-title">初始建立 6 条主管成员关系</div>
+          <div class="timeline-desc">系统上线初始化</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全部关系表 -->
+  <div class="card mt-4">
+    <div class="card-title mb-3">🗂️ 关系列表</div>
+    <table class="table">
+      <thead><tr><th>主管</th><th>成员</th><th>所属团队</th><th>建立时间</th><th>状态</th><th>操作</th></tr></thead>
+      <tbody>
+        <tr><td>王主管</td><td>陈老师</td><td>训练营</td><td>2026-04-15 14:32</td><td><span class="tag tag-success">active</span></td><td class="table-actions"><a href="#">变更主管</a><a href="#" class="danger">关闭</a></td></tr>
+        <tr><td>王主管</td><td>张老师</td><td>训练营</td><td>2026-02-10 09:00</td><td><span class="tag tag-success">active</span></td><td class="table-actions"><a href="#">变更主管</a></td></tr>
+        <tr><td>王主管</td><td>李老师</td><td>训练营</td><td>2026-02-10 09:00</td><td><span class="tag tag-success">active</span></td><td class="table-actions"><a href="#">变更主管</a></td></tr>
+        <tr><td>刘主管</td><td>王老师</td><td>陪伴营</td><td>2026-03-20 10:15</td><td><span class="tag tag-success">active</span></td><td class="table-actions"><a href="#">变更主管</a></td></tr>
+        <tr><td>刘主管</td><td>周老师</td><td>陪伴营</td><td>2026-02-10 09:00</td><td><span class="tag tag-success">active</span></td><td class="table-actions"><a href="#">变更主管</a></td></tr>
+        <tr style="opacity:.5"><td>张主管(已调岗)</td><td>陈老师</td><td>训练营</td><td>2026-02-10 → 04-15</td><td><span class="tag">inactive</span></td><td class="table-actions"><a href="#">查看</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+</div>
+</body>
+</html>

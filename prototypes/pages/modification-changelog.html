@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>原型修改说明 · 学员生命周期档案系统优化</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --primary: #6366f1;
+  --primary-light: #eef2ff;
+  --success: #10b981;
+  --success-light: #d1fae5;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --info: #3b82f6;
+  --info-light: #dbeafe;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --gray-900: #111827;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px; color: var(--gray-700); background: var(--gray-50); line-height: 1.7;
+  padding: 40px 20px;
+}
+.container { max-width: 1000px; margin: 0 auto; }
+h1 { font-size: 28px; color: var(--gray-900); margin-bottom: 8px; }
+h2 { font-size: 20px; color: var(--gray-900); margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--primary); }
+h3 { font-size: 16px; color: var(--gray-900); margin: 20px 0 10px; }
+.subtitle { color: var(--gray-500); font-size: 14px; margin-bottom: 24px; }
+
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-right: 6px;
+}
+.badge-new { background: var(--success-light); color: #047857; }
+.badge-modified { background: var(--warning-light); color: #b45309; }
+.badge-optimized { background: var(--info-light); color: #1d4ed8; }
+
+.page-section {
+  background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px;
+  border: 1px solid var(--gray-200); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.change-item {
+  padding: 16px; margin-bottom: 12px; border-radius: 8px; border-left: 4px solid var(--primary);
+  background: var(--gray-50);
+}
+.change-item.new { border-left-color: var(--success); }
+.change-item.modified { border-left-color: var(--warning); }
+.change-item.optimized { border-left-color: var(--info); }
+
+.change-title {
+  font-weight: 600; color: var(--gray-900); margin-bottom: 6px; font-size: 15px;
+  display: flex; align-items: center; gap: 8px;
+}
+.change-desc { font-size: 13px; color: var(--gray-700); margin-bottom: 8px; }
+
+.before-after {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px;
+}
+.before, .after {
+  padding: 12px; border-radius: 6px; font-size: 13px;
+}
+.before {
+  background: #fff; border: 1px dashed var(--danger); color: var(--gray-500);
+}
+.before::before { content: '修改前'; display: block; font-weight: 600; color: var(--danger); margin-bottom: 6px; font-size: 12px; }
+.after {
+  background: var(--success-light); border: 1px solid #a7f3d0; color: #065f46;
+}
+.after::before { content: '修改后'; display: block; font-weight: 600; color: #047857; margin-bottom: 6px; font-size: 12px; }
+
+.field-list { list-style: none; padding: 0; }
+.field-list li { padding: 3px 0; font-size: 13px; }
+.field-list li::before { content: '•'; color: var(--primary); margin-right: 6px; }
+.field-new { color: #047857; font-weight: 500; }
+
+.source-ref {
+  font-size: 12px; color: var(--gray-500); margin-top: 6px; font-style: italic;
+}
+
+.toc {
+  background: #fff; border-radius: 12px; padding: 20px 24px; margin-bottom: 32px;
+  border: 1px solid var(--gray-200);
+}
+.toc a { color: var(--primary); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc ul { list-style: none; padding: 0; }
+.toc li { padding: 4px 0; }
+.toc li::before { content: '▸'; color: var(--primary); margin-right: 8px; }
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px;
+}
+.stat-box {
+  text-align: center; padding: 16px; border-radius: 8px; background: #fff;
+  border: 1px solid var(--gray-200);
+}
+.stat-box .num { font-size: 28px; font-weight: 700; }
+.stat-box .label { font-size: 12px; color: var(--gray-500); margin-top: 4px; }
+.stat-box.s-new .num { color: var(--success); }
+.stat-box.s-mod .num { color: var(--warning); }
+.stat-box.s-opt .num { color: var(--info); }
+.stat-box.s-page .num { color: var(--primary); }
+
+.summary-banner {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff; padding: 24px; border-radius: 12px; margin-bottom: 24px;
+}
+.summary-banner h1 { color: #fff; }
+.summary-banner .subtitle { color: rgba(255,255,255,0.85); }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="summary-banner">
+  <h1>原型修改说明</h1>
+  <div class="subtitle">学员生命周期档案系统优化 — 基于修改意见文档和Excel表格的原型调整</div>
+  <div style="margin-top:12px;font-size:13px;opacity:.9;">修改日期：2026-05-18 &nbsp;|&nbsp; 参考文件：学员生命周期档案系统优化需求.docx / 需求.docx / 会员基本信息表格4.29.xlsx / 2张修改意见图片</div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-box s-page">
+    <div class="num">4</div>
+    <div class="label">修改页面</div>
+  </div>
+  <div class="stat-box s-new">
+    <div class="num">7</div>
+    <div class="label">新增模块</div>
+  </div>
+  <div class="stat-box s-mod">
+    <div class="num">5</div>
+    <div class="label">优化模块</div>
+  </div>
+  <div class="stat-box s-opt">
+    <div class="num">20+</div>
+    <div class="label">新增字段</div>
+  </div>
+</div>
+
+<div class="toc">
+  <strong>目录</strong>
+  <ul>
+    <li><a href="#detail">一、学员详情页 student-detail.html（改动最大）</a></li>
+    <li><a href="#create">二、新增学员页 student-create.html</a></li>
+    <li><a href="#transfer">三、发起流转页 transfer-create.html</a></li>
+    <li><a href="#list">四、学员列表页 student-list.html</a></li>
+    <li><a href="#source">五、修改来源对照表</a></li>
+  </ul>
+</div>
+
+<!-- ==================== 学员详情页 ==================== -->
+<h2 id="detail">一、学员详情页 student-detail.html</h2>
+<p style="color:var(--gray-500);margin-bottom:16px;">此页面改动最大，涉及7处新增模块和5处优化</p>
+
+<div class="page-section">
+
+  <h3><span class="badge badge-new">新增</span> 学员成长概览</h3>
+  <div class="change-item new">
+    <div class="change-title">📊 学员成长概览（页面顶部新增卡片）</div>
+    <div class="change-desc">在学员档案头和Tab之间新增"学员成长概览"卡片，让接手老师第一眼知道学员当前情况。</div>
+    <div class="before-after">
+      <div class="before">
+        无此模块，接手老师需要翻看大量信息才能了解学员情况
+      </div>
+      <div class="after">
+        展示6项关键指标：已学习天数(86天) / 当前状态(稳定学习) / 当前风险(最近互动下降) / 最近互动(2小时前) / 最近交作业(3天前) / 当前建议(加强鼓励和作品反馈)
+      </div>
+    </div>
+    <div class="source-ref">来源：修改意见图片(5/18) "学员成长概览"截图 + 优化需求文档⑦</div>
+  </div>
+
+  <h3><span class="badge badge-new">新增</span> 生命周期时间轴</h3>
+  <div class="change-item new">
+    <div class="change-title">🕐 生命周期时间轴（新增可视化轨道 + 时间线）</div>
+    <div class="change-desc">新增学员从"抖音直播间 → 训练营 → 交作业 → 点评 → 问会员课 → 成交 → 转会员"的完整生命周期轨迹。轨道显示已完成/当前/待发生节点，下方时间线展示详细事件。</div>
+    <div class="before-after">
+      <div class="before">
+        无此模块，学员成长过程无法一目了然
+      </div>
+      <div class="after">
+        可视化轨道：完成节点(绿色) → 当前节点(蓝色脉冲) → 待发生节点(灰色)<br>
+        时间线：3/1进入直播间 → 3/3训练营 → 3/5交作业 → 3/8被点评 → 3/12问会员课 → 3/15成交980 → 待转会员
+      </div>
+    </div>
+    <div class="source-ref">来源：优化需求文档①</div>
+  </div>
+
+  <h3><span class="badge badge-new">新增</span> 成交信息模块</h3>
+  <div class="change-item new">
+    <div class="change-title">💰 成交信息（新增表格卡片）</div>
+    <div class="change-desc">独立展示成交信息，支持多条成交记录。</div>
+    <ul class="field-list">
+      <li class="field-new">成交日期</li>
+      <li class="field-new">成交产品</li>
+      <li class="field-new">成交金额</li>
+      <li class="field-new">成交渠道</li>
+      <li class="field-new">订单号</li>
+      <li class="field-new">支付状态</li>
+    </ul>
+    <div class="source-ref">来源：优化需求文档②</div>
+  </div>
+
+  <h3><span class="badge badge-new">新增</span> 学习数据模块</h3>
+  <div class="change-item new">
+    <div class="change-title">📚 学习数据（新增6项指标卡片）</div>
+    <div class="change-desc">系统自动统计的学习数据，6项核心指标。</div>
+    <ul class="field-list">
+      <li class="field-new">累计学习天数</li>
+      <li class="field-new">作业提交次数</li>
+      <li class="field-new">最近学习时间</li>
+      <li class="field-new">直播参与次数</li>
+      <li class="field-new">被点评次数</li>
+      <li class="field-new">连续断练天数</li>
+    </ul>
+    <div class="source-ref">来源：优化需求文档③ + 修改意见图片(5/15)红色标注</div>
+  </div>
+
+  <h3><span class="badge badge-new">新增</span> 会员活跃和认可度模块</h3>
+  <div class="change-item new">
+    <div class="change-title">❤️ 会员活跃和认可度（新增卡片）</div>
+    <div class="change-desc">来自Excel表格的"会员活跃和认可度"分组字段，分两列展示。</div>
+    <ul class="field-list">
+      <li class="field-new">活跃度 / 服务参与度 / 班级融入度 / 当前满意度</li>
+      <li class="field-new">最满意点 / 最大不满点</li>
+      <li class="field-new">对老师信任度 / 对班主任信任度 / 对社群归属感</li>
+      <li class="field-new">是否愿意分享 / 传播意愿</li>
+      <li class="field-new">情绪价值需求 / 陪伴需求</li>
+    </ul>
+    <div class="source-ref">来源：会员基本信息表格4.29.xlsx "会员活跃和认可度"分组</div>
+  </div>
+
+  <h3><span class="badge badge-new">新增</span> 会员消费能力初级判断模块</h3>
+  <div class="change-item new">
+    <div class="change-title">💳 会员消费能力初级判断（新增卡片）</div>
+    <div class="change-desc">来自Excel表格的"会员消费能力初级判断"分组字段。</div>
+    <ul class="field-list">
+      <li class="field-new">支付能力初判</li>
+      <li class="field-new">是否需要重点跟进</li>
+      <li class="field-new">历史消费能力</li>
+      <li class="field-new">对价格敏感度</li>
+      <li class="field-new">高客单接受度</li>
+      <li class="field-new">是否适合做案例</li>
+      <li class="field-new">对会员权益最感兴趣点</li>
+    </ul>
+    <div class="source-ref">来源：会员基本信息表格4.29.xlsx "会员消费能力初级判断"分组</div>
+  </div>
+
+  <h3><span class="badge badge-new">新增</span> 赠送产品/权益模块</h3>
+  <div class="change-item new">
+    <div class="change-title">🎁 赠送产品/权益（新增表格卡片）</div>
+    <div class="change-desc">来自Excel表格的"赠送产品"分组。</div>
+    <ul class="field-list">
+      <li class="field-new">赠送产品名称 / 赠送日期 / 有效期 / 状态</li>
+    </ul>
+    <div class="source-ref">来源：会员基本信息表格4.29.xlsx "赠送产品"分组</div>
+  </div>
+
+  <h3><span class="badge badge-optimized">优化</span> 学员档案头 - 新增字段</h3>
+  <div class="change-item optimized">
+    <div class="change-title">学员档案头新增"用户状态"标签 + "入营时间" + "成为粉丝总天数"</div>
+    <div class="before-after">
+      <div class="before">
+        标签：训练营 | A强意向 | 正常 | 2026年6月第1期<br>
+        字段：编号 / 手机号 / 城市 / 年龄段 / 来源渠道 / 负责人 / 创建时间 / 最近跟进
+      </div>
+      <div class="after">
+        标签：训练营 | A强意向 | 正常 | <b style="color:#1d4ed8;">稳定学习</b> | 2026年6月第1期<br>
+        字段：新增 <b>入营时间</b>(2026-03-08) / <b>成为粉丝总天数</b>(86天)
+      </div>
+    </div>
+    <div class="source-ref">来源：修改意见图片(5/15)红色标注</div>
+  </div>
+
+  <h3><span class="badge badge-optimized">优化</span> 归属信息 - 新增用户状态</h3>
+  <div class="change-item optimized">
+    <div class="change-title">归属信息新增"用户状态"选项</div>
+    <div class="before-after">
+      <div class="before">
+        无"用户状态"字段
+      </div>
+      <div class="after">
+        新增10种用户状态（带颜色标识）：<br>
+        🟢 稳定学习 / 刚入营 / 高参与 / 重新活跃 / 已成交<br>
+        🟡 开始沉默 / 犹豫观察 / 开始咨询<br>
+        🔴 高意向 / 有流失风险
+      </div>
+    </div>
+    <div class="source-ref">来源：优化需求文档④</div>
+  </div>
+
+  <h3><span class="badge badge-optimized">优化</span> 基础信息 - 扩展字段</h3>
+  <div class="change-item optimized">
+    <div class="change-title">基础信息新增多个字段（匹配Excel表格）</div>
+    <div class="before-after">
+      <div class="before">
+        9项：姓名 / 微信昵称 / 手机号 / 微信号 / 企微客户ID / 城市 / 年龄段 / 来源渠道 / 训练营期数
+      </div>
+      <div class="after">
+        新增字段：<br>
+        <b>性别</b>(女) / <b>年龄</b>(58) / <b>生日</b>(1968-05-12) / <b>职业/身份</b>(退休教师) / <b>婚姻/家庭情况</b>(已婚，子女已独立) / <b>是否退休</b>(是) / <b>空闲时间段</b>(工作日上午、周末全天) / <b>会员对接日期</b>(2026-03-08) / <b>初步情况概述</b>(自由文本)
+      </div>
+    </div>
+    <div class="source-ref">来源：会员基本信息表格4.29.xlsx + 修改意见图片(5/15)</div>
+  </div>
+
+  <h3><span class="badge badge-optimized">优化</span> 标签系统 - 分类标签</h3>
+  <div class="change-item optimized">
+    <div class="change-title">🏷️ 标签系统改为分类展示 + 自动标签标识</div>
+    <div class="before-after">
+      <div class="before">
+        标签平铺展示，无分类：<br>
+        直播下粉 × | 强意向 × | 价格敏感 ×
+      </div>
+      <div class="after">
+        <b>按4大类分组展示：</b><br>
+        📖 学习类：连续打卡🤖 / 容易断练 / 主动交作业🤖 / 喜欢被点评<br>
+        😊 性格类：需要鼓励 / 慢热型 / 爱表达 / 理性型<br>
+        ⚠️ 风险类：三天未互动🤖 / 一周未练习🤖 / 长期潜水🤖<br>
+        🎯 转化类：主动问课程🤖 / 对老师认可高 / 问长期学习 / 价格敏感<br>
+        <br>
+        🤖标记 = 系统自动生成标签<br>
+        底部新增自动标签规则说明
+      </div>
+    </div>
+    <div class="source-ref">来源：优化需求文档⑤ + 需求.docx自动化标签</div>
+  </div>
+
+  <h3><span class="badge badge-modified">修改</span> 成交状态展示</h3>
+  <div class="change-item modified">
+    <div class="change-title">成交状态从"未成交"改为"980成交"，已购产品更新</div>
+    <div class="before-after">
+      <div class="before">成交状态：未成交 &nbsp; 已购产品：—</div>
+      <div class="after">成交状态：<span style="color:#047857;font-weight:600;">980 成交</span> &nbsp; 已购产品：980 陪伴营</div>
+    </div>
+    <div class="source-ref">来源：配合成交信息模块的新增</div>
+  </div>
+
+</div>
+
+<!-- ==================== 新增学员页 ==================== -->
+<h2 id="create">二、新增学员页 student-create.html</h2>
+
+<div class="page-section">
+
+  <h3><span class="badge badge-modified">修改</span> 基础信息 - 扩展字段</h3>
+  <div class="change-item modified">
+    <div class="change-title">基础信息表单新增字段</div>
+    <ul class="field-list">
+      <li class="field-new">性别（下拉选择）</li>
+      <li class="field-new">年龄（数字输入）</li>
+      <li class="field-new">生日（日期选择）</li>
+      <li class="field-new">职业/身份（文本输入）</li>
+      <li class="field-new">婚姻/家庭情况（文本输入）</li>
+      <li class="field-new">是否退休（下拉选择）</li>
+      <li class="field-new">空闲时间段（文本输入）</li>
+      <li class="field-new">会员对接日期（日期选择）</li>
+      <li class="field-new">初步基本情况概述（多行文本）</li>
+      <li class="field-new">对会员权益最感兴趣点（文本输入）</li>
+    </ul>
+    <div class="source-ref">来源：会员基本信息表格4.29.xlsx 基础信息分组</div>
+  </div>
+
+  <h3><span class="badge badge-new">新增</span> 用户状态选择</h3>
+  <div class="change-item new">
+    <div class="change-title">业务标记新增"用户状态"单选项</div>
+    <div class="change-desc">在业务标记区域新增10种用户状态的单选按钮组：刚入营/高参与/开始沉默/重新活跃/开始咨询/犹豫观察/高意向/已成交/稳定学习/有流失风险</div>
+    <div class="source-ref">来源：优化需求文档④</div>
+  </div>
+
+  <h3><span class="badge badge-new">新增</span> 会员活跃和认可度表单</h3>
+  <div class="change-item new">
+    <div class="change-title">新增"会员活跃和认可度"表单卡片</div>
+    <div class="change-desc">包含：活跃度/服务参与度/班级融入度/当前满意度/最满意点/最大不满点/对老师信任度/对班主任信任度/对社群归属感/是否愿意分享/传播意愿/情绪价值需求/陪伴需求</div>
+    <div class="source-ref">来源：会员基本信息表格4.29.xlsx</div>
+  </div>
+
+  <h3><span class="badge badge-new">新增</span> 会员消费能力初级判断表单</h3>
+  <div class="change-item new">
+    <div class="change-title">新增"会员消费能力初级判断"表单卡片</div>
+    <div class="change-desc">包含：支付能力初判/是否需要重点跟进/历史消费能力/对价格敏感度/高客单接受度/是否适合做案例</div>
+    <div class="source-ref">来源：会员基本信息表格4.29.xlsx</div>
+  </div>
+
+</div>
+
+<!-- ==================== 发起流转页 ==================== -->
+<h2 id="transfer">三、发起流转页 transfer-create.html</h2>
+
+<div class="page-section">
+
+  <h3><span class="badge badge-new">新增</span> 结构化信息（固定选项替代自由备注）</h3>
+  <div class="change-item new">
+    <div class="change-title">阶段总结新增5项结构化字段</div>
+    <div class="change-desc">将原来的纯自由备注改为"固定选项 + 少量备注"的方式，减少信息填写差异，提高可统计性。</div>
+    <ul class="field-list">
+      <li class="field-new">当前核心顾虑（多选）：跟不上 / 缺信心 / 家人反对 / 时间不足 / 价格敏感</li>
+      <li class="field-new">用户性格（多选）：慢热 / 需要鼓励 / 理性谨慎 / 爱分享</li>
+      <li class="field-new">当前状态（多选）：稳定学习 / 开始沉默 / 活跃下降 / 高频互动 / 高意向</li>
+      <li class="field-new">推荐跟进方式（文本）</li>
+      <li class="field-new">当前最有效触点（文本）</li>
+    </ul>
+    <div class="before-after">
+      <div class="before">
+        ③ 阶段总结：全部为自由文本备注<br>
+        - 核心信息（textarea）<br>
+        - 风险提示（textarea）<br>
+        - 下一步建议（textarea）
+      </div>
+      <div class="after">
+        ③ 阶段总结：结构化选项 + 补充备注<br>
+        - <b>核心顾虑（多选按钮）</b><br>
+        - <b>用户性格（多选按钮）</b><br>
+        - <b>当前状态（多选按钮）</b><br>
+        - <b>推荐跟进方式（文本）</b><br>
+        - <b>当前最有效触点（文本）</b><br>
+        --- 分隔线 ---<br>
+        - 补充说明（textarea，保留）<br>
+        - 风险提示（textarea，保留）
+      </div>
+    </div>
+    <div class="source-ref">来源：优化需求文档⑥ + 四、班主任填写优化</div>
+  </div>
+
+  <h3><span class="badge badge-modified">修改</span> 学员信息摘要</h3>
+  <div class="change-item modified">
+    <div class="change-title">① 学员信息摘要增加"用户状态"和"已学习天数"</div>
+    <div class="before-after">
+      <div class="before">当前阶段 / 当前负责人 / 意向 / 成交</div>
+      <div class="after">当前阶段 / 当前负责人 / 意向 / 成交 / <b>用户状态</b> / <b>已学习天数</b></div>
+    </div>
+  </div>
+
+  <h3><span class="badge badge-modified">修改</span> 数据流提示</h3>
+  <div class="change-item modified">
+    <div class="change-title">流转提示增加结构化信息传递说明</div>
+    <div class="before-after">
+      <div class="before">③ 系统会写入 owner_history、stage_history、log_operation 完整审计记录</div>
+      <div class="after">③ 系统会写入完整审计记录 &nbsp; <b>④ 核心顾虑/性格/状态等结构化信息随流转自动传递</b></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== 学员列表页 ==================== -->
+<h2 id="list">四、学员列表页 student-list.html</h2>
+
+<div class="page-section">
+
+  <h3><span class="badge badge-new">新增</span> 用户状态筛选</h3>
+  <div class="change-item new">
+    <div class="change-title">筛选栏新增"用户状态"下拉筛选</div>
+    <div class="before-after">
+      <div class="before">筛选：关键词 / 阶段 / 团队 / 负责人 / 意向 / 风险 / 分配状态</div>
+      <div class="after">筛选：关键词 / 阶段 / 团队 / 负责人 / 意向 / 风险 / <b>用户状态</b> / 分配状态</div>
+    </div>
+    <div class="source-ref">来源：优化需求文档④ 用户状态优化</div>
+  </div>
+
+  <h3><span class="badge badge-new">新增</span> 表格新增"用户状态"列</h3>
+  <div class="change-item new">
+    <div class="change-title">学员列表表格新增"用户状态"列</div>
+    <div class="before-after">
+      <div class="before">列：学员编号 | 姓名/昵称 | 手机号 | 当前阶段 | 负责人 | 意向 | 成交状态 | 风险 | 标签 | 最近跟进 | 操作</div>
+      <div class="after">列：学员编号 | 姓名/昵称 | 手机号 | 当前阶段 | 负责人 | 意向 | 成交状态 | <b>用户状态</b> | 风险 | 标签 | 最近跟进 | 操作</div>
+    </div>
+    <div class="change-desc">每行数据增加用户状态标签，如：稳定学习(蓝) / 高参与(绿) / 开始沉默(黄) / 有流失风险(红)</div>
+  </div>
+
+  <h3><span class="badge badge-modified">修改</span> 标签列增加自动标签标识</h3>
+  <div class="change-item modified">
+    <div class="change-title">标签列增加🤖图标标识自动生成标签</div>
+    <div class="before-after">
+      <div class="before">标签：直播下粉 | 强意向</div>
+      <div class="after">标签：直播下粉 | 强意向 | <b>🤖 连续打卡</b>（带自动标识）</div>
+    </div>
+    <div class="source-ref">来源：需求.docx 自动化标签</div>
+  </div>
+
+</div>
+
+<!-- ==================== 修改来源对照 ==================== -->
+<h2 id="source">五、修改来源对照表</h2>
+
+<div class="page-section">
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr style="background:var(--gray-50);border-bottom:2px solid var(--gray-200);">
+        <th style="padding:10px;text-align:left;">修改内容</th>
+        <th style="padding:10px;text-align:left;">来源文件</th>
+        <th style="padding:10px;text-align:left;">来源章节/位置</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid var(--gray-100);">
+        <td style="padding:8px;">学员成长概览</td>
+        <td style="padding:8px;">优化需求.docx ⑦ + 图片(5/18)</td>
+        <td style="padding:8px;">学员详情页顶部</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--gray-100);">
+        <td style="padding:8px;">生命周期时间轴</td>
+        <td style="padding:8px;">优化需求.docx ①</td>
+        <td style="padding:8px;">学员详情页</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--gray-100);">
+        <td style="padding:8px;">成交信息模块</td>
+        <td style="padding:8px;">优化需求.docx ②</td>
+        <td style="padding:8px;">学员详情页</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--gray-100);">
+        <td style="padding:8px;">学习数据模块</td>
+        <td style="padding:8px;">优化需求.docx ③ + 图片(5/15)</td>
+        <td style="padding:8px;">学员详情页</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--gray-100);">
+        <td style="padding:8px;">用户状态优化</td>
+        <td style="padding:8px;">优化需求.docx ④</td>
+        <td style="padding:8px;">详情页归属信息 / 列表页 / 新增页</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--gray-100);">
+        <td style="padding:8px;">分类标签系统</td>
+        <td style="padding:8px;">优化需求.docx ⑤ + 需求.docx</td>
+        <td style="padding:8px;">学员详情页标签区</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--gray-100);">
+        <td style="padding:8px;">流转页面优化</td>
+        <td style="padding:8px;">优化需求.docx ⑥</td>
+        <td style="padding:8px;">发起流转页阶段总结</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--gray-100);">
+        <td style="padding:8px;">入营时间 / 粉丝天数</td>
+        <td style="padding:8px;">图片(5/15) 红色标注</td>
+        <td style="padding:8px;">学员详情页档案头</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--gray-100);">
+        <td style="padding:8px;">基础信息扩展字段</td>
+        <td style="padding:8px;">Excel表格 基础信息分组</td>
+        <td style="padding:8px;">详情页 / 新增页</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--gray-100);">
+        <td style="padding:8px;">会员活跃和认可度</td>
+        <td style="padding:8px;">Excel表格 活跃认可度分组</td>
+        <td style="padding:8px;">详情页 / 新增页</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--gray-100);">
+        <td style="padding:8px;">消费能力初级判断</td>
+        <td style="padding:8px;">Excel表格 消费能力分组</td>
+        <td style="padding:8px;">详情页 / 新增页</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--gray-100);">
+        <td style="padding:8px;">赠送产品/权益</td>
+        <td style="padding:8px;">Excel表格 赠送产品分组</td>
+        <td style="padding:8px;">学员详情页</td>
+      </tr>
+      <tr>
+        <td style="padding:8px;">自动化标签规则</td>
+        <td style="padding:8px;">需求.docx</td>
+        <td style="padding:8px;">详情页标签区说明 + 列表页标签标识</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</div>
+</body>
+</html>

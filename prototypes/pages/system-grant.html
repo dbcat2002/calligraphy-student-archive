@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>数据授权</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'system-grant', breadcrumb:'<a href="../index.html">原型导航</a> / 组织 / <b>数据授权</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">🔐 数据授权</div>
+      <div class="page-subtitle">临时授权某用户查看特定学员或整个团队的数据 · 数据库表 org_user_data_grant</div>
+    </div>
+    <button class="btn btn-primary">➕ 创建授权</button>
+  </div>
+
+  <div class="banner banner-info">
+    <span>💡</span><div>授权 = 在权限三层模型中提供"GRANTED"数据范围。授权可设置有效期，到期自动失效；授权人可随时撤销。</div>
+  </div>
+
+  <div class="filter-bar">
+    <div><label class="label">被授权人</label><input class="input" /></div>
+    <div><label class="label">授权对象类型</label><select class="select"><option>全部</option><option>学员</option><option>团队</option></select></div>
+    <div><label class="label">授权类型</label><select class="select"><option>全部</option><option>read_only 只读</option><option>full 完整</option></select></div>
+    <div><label class="label">状态</label><select class="select"><option>有效</option><option>已撤销</option><option>已过期</option></select></div>
+    <div class="filter-actions"><button class="btn btn-primary">🔍 查询</button></div>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr><th>被授权人</th><th>对象类型</th><th>对象</th><th>授权类型</th><th>授权人</th><th>授权时间</th><th>有效期</th><th>原因</th><th>状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>陈老师</td>
+        <td><span class="tag">学员</span></td>
+        <td><a href="student-detail.html">王婶婶 (S20260308000118)</a></td>
+        <td><span class="tag tag-info">read_only</span></td>
+        <td>李管理员</td>
+        <td>2026-05-08 10:00</td>
+        <td>至 2026-06-08</td>
+        <td>陪伴营 王老师休假，临时授权陈老师查看</td>
+        <td><span class="tag tag-success">有效</span></td>
+        <td class="table-actions"><a href="#" class="danger">撤销</a></td>
+      </tr>
+      <tr>
+        <td>张老师</td>
+        <td><span class="tag">团队</span></td>
+        <td>陪伴营（全部学员）</td>
+        <td><span class="tag tag-info">read_only</span></td>
+        <td>李管理员</td>
+        <td>2026-05-01 09:30</td>
+        <td>至 2026-05-15</td>
+        <td>跨团队学习陪伴营运营</td>
+        <td><span class="tag tag-success">有效</span></td>
+        <td class="table-actions"><a href="#" class="danger">撤销</a></td>
+      </tr>
+      <tr style="opacity:.6">
+        <td>周老师</td>
+        <td><span class="tag">学员</span></td>
+        <td>张阿姨 × 5 名学员</td>
+        <td><span class="tag tag-info">read_only</span></td>
+        <td>王主管</td>
+        <td>2026-04-12</td>
+        <td>已于 04-30 过期</td>
+        <td>临时协助跟进</td>
+        <td><span class="tag">已过期</span></td>
+        <td class="table-actions"><a href="#">查看</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+</main>
+</div>
+</body>
+</html>

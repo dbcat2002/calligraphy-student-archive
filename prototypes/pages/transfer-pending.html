@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>待我接收</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'transfer-pending', breadcrumb:'<a href="../index.html">原型导航</a> / 流转 / <b>待我接收</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">📨 待我接收</div>
+      <div class="page-subtitle">需要您处理的流转单 · 接收 / 退回（须填原因）</div>
+    </div>
+  </div>
+
+  <div class="banner banner-warning">
+    <span>⏰</span><div><b>3 个流转单等待您处理</b> · 请尽快接收或退回，避免学员沟通断档</div>
+  </div>
+
+  <!-- 流转单卡片列表 -->
+  <div style="display:grid;gap:14px">
+
+    <div class="card">
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div class="avatar-circle avatar-lg" style="background:#fb7185">张</div>
+        <div style="flex:1">
+          <div class="flex items-center gap-2 mb-2">
+            <h3 style="font-size:16px"><a href="student-detail.html">张阿姨</a></h3>
+            <span class="text-muted">春暖花开 · 138****8889</span>
+            <span class="tag tag-info">同团队</span>
+            <span class="tag tag-success">980 已成交</span>
+            <span class="tag tag-warning">待接收</span>
+          </div>
+          <div class="dl mb-3" style="grid-template-columns:auto 1fr auto 1fr;">
+            <dt>流转单</dt><dd><a href="transfer-detail.html">T20260509004</a></dd>
+            <dt>发起人</dt><dd>陈老师 (训练营)</dd>
+            <dt>从</dt><dd>陈老师 · 训练营</dd>
+            <dt>到</dt><dd><b>我</b> · 陪伴营</dd>
+            <dt>类型</dt><dd>成交转下阶段</dd>
+            <dt>发起时间</dt><dd>2 小时前 (05-09 13:45)</dd>
+          </div>
+
+          <div style="background:var(--gray-50);padding:14px;border-radius:8px;margin-bottom:12px;">
+            <div class="text-sm text-muted mb-2">📋 阶段总结</div>
+            <div style="font-size:13.5px;line-height:1.7">
+              张阿姨在训练营 21 天内完成全部基础笔画练习，主动询问陪伴营进阶内容。已购买 980 套餐，备注：希望尽快开始陪伴营，孩子周末会陪她练。强意向 A，无价格敏感。
+            </div>
+            <div class="divider"></div>
+            <div class="text-sm text-muted mb-2">⚠️ 风险提示</div>
+            <div style="font-size:13.5px;line-height:1.7">
+              手部偶有抖动，需关注书写时手腕支撑；家中独居，需主动 1v1 沟通建立信任。
+            </div>
+            <div class="divider"></div>
+            <div class="text-sm text-muted mb-2">🎯 下一步建议</div>
+            <div style="font-size:13.5px;line-height:1.7">
+              第 1 周：1v1 个性化辅导（重点：手腕支撑姿势）；第 2 周：作品打卡 + 鼓励；第 3 周：推 3980 升级（学员家人支持，预算充裕）。
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <a href="transfer-detail.html" class="btn btn-default">查看详情</a>
+            <button class="btn btn-default">💬 发消息给发起人</button>
+            <div style="flex:1"></div>
+            <button class="btn btn-danger">❌ 退回</button>
+            <button class="btn btn-success">✓ 接收</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div class="avatar-circle avatar-lg" style="background:#0ea5e9">李</div>
+        <div style="flex:1">
+          <div class="flex items-center gap-2 mb-2">
+            <h3 style="font-size:16px"><a href="student-detail.html">李大爷</a></h3>
+            <span class="text-muted">青松 · 159****6543</span>
+            <span class="tag tag-info">同团队</span>
+            <span class="tag tag-warning">待接收</span>
+          </div>
+          <div class="dl mb-3" style="grid-template-columns:auto 1fr auto 1fr;">
+            <dt>流转单</dt><dd><a href="transfer-detail.html">T20260509003</a></dd>
+            <dt>发起人</dt><dd>陈老师</dd>
+            <dt>从</dt><dd>陈老师 · 训练营</dd>
+            <dt>到</dt><dd><b>我</b> · 训练营</dd>
+            <dt>类型</dt><dd>未成交继续</dd>
+            <dt>发起时间</dt><dd>5 小时前</dd>
+          </div>
+          <div class="text-sm text-muted">理由：发起人即将休产假，希望由同团队接手维护。</div>
+          <div class="flex gap-2 mt-3">
+            <a href="transfer-detail.html" class="btn btn-default">查看详情</a>
+            <div style="flex:1"></div>
+            <button class="btn btn-danger">❌ 退回</button>
+            <button class="btn btn-success">✓ 接收</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div class="avatar-circle avatar-lg" style="background:#dc2626">!</div>
+        <div style="flex:1">
+          <div class="flex items-center gap-2 mb-2">
+            <h3 style="font-size:16px"><a href="student-detail.html">陈奶奶</a></h3>
+            <span class="tag tag-danger">管理员强制</span>
+            <span class="tag tag-warning">待接收</span>
+          </div>
+          <div class="dl mb-3" style="grid-template-columns:auto 1fr auto 1fr;">
+            <dt>流转单</dt><dd>T20260509002</dd>
+            <dt>发起人</dt><dd>李管理员</dd>
+            <dt>从</dt><dd>赵老师（已禁用）</dd>
+            <dt>到</dt><dd><b>我</b></dd>
+            <dt>类型</dt><dd>管理员强制</dd>
+            <dt>原因</dt><dd>原班主任已离职，需转移管理</dd>
+          </div>
+          <div class="banner banner-danger" style="margin-bottom:12px">
+            <span>🛡️</span><div>这是管理员发起的强制流转，<b>不可退回</b>，仅可点击"接收"。</div>
+          </div>
+          <div class="flex gap-2">
+            <a href="transfer-detail.html" class="btn btn-default">查看详情</a>
+            <div style="flex:1"></div>
+            <button class="btn btn-success">✓ 接收</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+</div>
+</body>
+</html>

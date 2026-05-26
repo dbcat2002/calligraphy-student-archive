@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>订单</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'order-list', breadcrumb:'<a href="../index.html">原型导航</a> / 业务 / <b>订单</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">💰 订单</div>
+      <div class="page-subtitle">订单创建后会同步学员主表 deal_status 与 purchased_products</div>
+    </div>
+    <button class="btn btn-primary">➕ 新建订单</button>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-label">本月成交</div><div class="stat-value">142</div><div class="stat-trend">¥142,580</div></div>
+    <div class="stat-card"><div class="stat-label">980 套餐</div><div class="stat-value">128</div><div class="stat-trend">¥125,440</div></div>
+    <div class="stat-card"><div class="stat-label">3980 套餐</div><div class="stat-value">14</div><div class="stat-trend">¥55,720</div></div>
+    <div class="stat-card"><div class="stat-label">退款</div><div class="stat-value text-danger">3</div><div class="stat-trend down">¥2,940</div></div>
+  </div>
+
+  <div class="filter-bar">
+    <div><label class="label">订单号</label><input class="input" /></div>
+    <div><label class="label">学员</label><input class="input" /></div>
+    <div><label class="label">产品</label><select class="select"><option>全部</option><option>980 套餐</option><option>3980 套餐</option></select></div>
+    <div><label class="label">状态</label><select class="select"><option>全部</option><option>已支付</option><option>已退款</option><option>已取消</option></select></div>
+    <div class="filter-actions"><button class="btn btn-primary">🔍 查询</button></div>
+  </div>
+
+  <table class="table">
+    <thead><tr><th>订单号</th><th>学员</th><th>产品</th><th>金额</th><th>负责人</th><th>成交时间</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#">O20260509088</a></td><td><a href="student-detail.html">张阿姨</a></td><td>980 套餐</td><td>¥980</td><td>陈老师</td><td>05-09 13:20</td><td><span class="tag tag-success">已支付</span></td><td class="table-actions"><a href="#">查看</a></td></tr>
+      <tr><td><a href="#">O20260509087</a></td><td><a href="student-detail.html">李大爷</a></td><td>980 套餐</td><td>¥980</td><td>陈老师</td><td>05-09 11:35</td><td><span class="tag tag-success">已支付</span></td><td class="table-actions"><a href="#">查看</a></td></tr>
+      <tr><td><a href="#">O20260509085</a></td><td><a href="student-detail.html">王婶婶</a></td><td>3980 套餐</td><td>¥3,980</td><td>王老师</td><td>05-09 10:08</td><td><span class="tag tag-success">已支付</span></td><td class="table-actions"><a href="#">查看</a></td></tr>
+      <tr><td><a href="#">O20260509082</a></td><td>刘阿姨</td><td>3980 套餐</td><td>¥3,980</td><td>赵老师</td><td>05-09 09:22</td><td><span class="tag tag-success">已支付</span></td><td class="table-actions"><a href="#">查看</a></td></tr>
+      <tr style="opacity:.7"><td><a href="#">O20260507015</a></td><td>钱阿姨</td><td>980 套餐</td><td>¥980</td><td>张老师</td><td>05-07 14:30</td><td><span class="tag tag-danger">已退款</span></td><td class="table-actions"><a href="#">查看</a></td></tr>
+    </tbody>
+  </table>
+
+</main>
+</div>
+</body>
+</html>

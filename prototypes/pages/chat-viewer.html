@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>聊天查看 · 张阿姨</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'chat-import', breadcrumb:'<a href="../index.html">原型导航</a> / <a href="student-detail.html">张阿姨</a> / <b>聊天记录</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">💬 ChatViewer · 场景 S5</div>
+      <div class="page-subtitle">学员 张阿姨 (S20260308000123) · 共 523 条消息 · 类微信组件</div>
+    </div>
+    <a href="student-detail.html" class="btn btn-default">← 返回学员详情</a>
+  </div>
+
+  <!-- 工具条 -->
+  <div class="card mb-3" style="padding:12px 16px">
+    <div class="flex items-center gap-3" style="flex-wrap:wrap">
+      <input class="input" placeholder="🔍 搜索消息内容（全文索引 ngram）" style="width:280px" />
+      <input class="input" placeholder="时间范围 2026-04-01 ~ 2026-05-09" style="width:240px" />
+      <select class="select" style="width:140px">
+        <option>所有员工</option>
+        <option>仅王老师</option>
+        <option>仅李老师</option>
+      </select>
+      <select class="select" style="width:140px">
+        <option>所有批次</option>
+        <option>CB202605090002</option>
+        <option>CB202605080007</option>
+      </select>
+      <label class="checkbox"><input type="checkbox" /> 仅看重点 (8)</label>
+      <div style="flex:1"></div>
+      <button class="btn btn-default btn-sm">📤 导出</button>
+    </div>
+  </div>
+
+  <!-- 类微信主体 -->
+  <div class="chat-wrap">
+    <!-- 左：会话列表 -->
+    <div class="chat-list">
+      <div class="chat-list-search">
+        <input class="input" placeholder="搜索会话" />
+      </div>
+
+      <div class="chat-conv">
+        <div style="font-size:18px">⭐</div>
+        <div>
+          <div class="chat-conv-name">重点消息</div>
+          <div class="chat-conv-last">8 条已标记重点</div>
+        </div>
+      </div>
+
+      <div class="chat-conv active">
+        <div class="avatar-circle avatar-sm" style="background:#10b981">王</div>
+        <div style="flex:1">
+          <div class="chat-conv-name">与 王老师对话</div>
+          <div class="chat-conv-last">好的张阿姨，我来安排 1v1...</div>
+          <div class="chat-conv-meta">120 条 · ⭐ 3 · 05-09 14:25</div>
+        </div>
+      </div>
+
+      <div class="chat-conv">
+        <div class="avatar-circle avatar-sm" style="background:#6366f1">陈</div>
+        <div style="flex:1">
+          <div class="chat-conv-name">与 陈老师对话</div>
+          <div class="chat-conv-last">张阿姨，明天有个直播...</div>
+          <div class="chat-conv-meta">387 条 · ⭐ 4 · 05-08 18:30</div>
+        </div>
+      </div>
+
+      <div class="chat-conv">
+        <div class="avatar-circle avatar-sm" style="background:#f59e0b">李</div>
+        <div style="flex:1">
+          <div class="chat-conv-name">与 李老师对话</div>
+          <div class="chat-conv-last">您好，我是李老师...</div>
+          <div class="chat-conv-meta">8 条 · ⭐ 1 · 05-01 10:00</div>
+        </div>
+      </div>
+
+      <div class="chat-conv">
+        <div style="font-size:18px">💬</div>
+        <div>
+          <div class="chat-conv-name">系统消息</div>
+          <div class="chat-conv-last">王老师 进入会话</div>
+          <div class="chat-conv-meta">8 条</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：消息区 -->
+    <div class="chat-area">
+      <div class="chat-header">
+        <div class="flex items-center gap-2">
+          <div class="avatar-circle avatar-sm" style="background:#10b981">王</div>
+          <div>
+            <div style="font-weight:500">与 王老师对话 (teacher_b)</div>
+            <div class="text-sm text-muted">120 条消息 · 时间区间 2026-04-15 ~ 2026-05-09</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-msgs">
+        <div class="chat-day"><span>2026-05-09 周五</span></div>
+
+        <div class="chat-msg system"><div class="chat-bubble">王老师 进入会话</div></div>
+
+        <div class="chat-msg">
+          <div class="avatar-circle avatar-sm" style="background:#fb7185">张</div>
+          <div>
+            <div class="chat-bubble">王老师好，我刚加入陪伴营，请多关照～</div>
+            <div class="chat-meta">张阿姨 · 10:23</div>
+          </div>
+        </div>
+
+        <div class="chat-msg right">
+          <div>
+            <div class="chat-bubble">您好张阿姨！欢迎进入陪伴营。我看了您训练营的练习作品，进步非常明显，特别是基础笔画。</div>
+            <div class="chat-meta">王老师 · 10:24 · 来源批次 CB202605090002</div>
+          </div>
+          <div class="avatar-circle avatar-sm" style="background:#10b981">王</div>
+        </div>
+
+        <div class="chat-msg right">
+          <div>
+            <div class="chat-bubble starred">这周我会安排一次 1v1 视频沟通，重点帮您调整握笔姿势和手腕支撑，您看周末哪天方便？</div>
+            <div class="chat-meta">王老师 · 10:25 · ⭐ 标记重点（首次约 1v1）</div>
+          </div>
+          <div class="avatar-circle avatar-sm" style="background:#10b981">王</div>
+        </div>
+
+        <div class="chat-msg">
+          <div class="avatar-circle avatar-sm" style="background:#fb7185">张</div>
+          <div>
+            <div class="chat-bubble">太好了老师！周六下午 3 点可以吗？孩子周末来陪我，正好可以一起学。</div>
+            <div class="chat-meta">张阿姨 · 10:32</div>
+          </div>
+        </div>
+
+        <div class="chat-msg">
+          <div class="avatar-circle avatar-sm" style="background:#fb7185">张</div>
+          <div>
+            <div class="chat-bubble unsupported">📎 暂不支持的消息类型（语音）</div>
+            <div class="chat-meta">张阿姨 · 10:33</div>
+          </div>
+        </div>
+
+        <div class="chat-msg right">
+          <div>
+            <div class="chat-bubble">好的张阿姨，我来安排 1v1 周六 15:00。届时我会发腾讯会议链接给您。请准备好笔、纸、姿势镜。</div>
+            <div class="chat-meta">王老师 · 14:25 · 来源批次 CB202605090002</div>
+          </div>
+          <div class="avatar-circle avatar-sm" style="background:#10b981">王</div>
+        </div>
+      </div>
+
+      <div class="chat-toolbar">
+        <span class="text-sm text-muted">📊 当前会话 120 条 · 已加载 6 条 · 滚动加载更多（虚拟滚动）</span>
+        <div style="margin-left:auto" class="text-sm text-muted">⌨️ 一期仅查看，<b>不支持发送</b></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+</body>
+</html>

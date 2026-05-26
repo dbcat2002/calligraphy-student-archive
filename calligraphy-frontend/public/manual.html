@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学员档案系统 · 操作手册</title>
+<style>
+:root {
+  --primary: #4f46e5;
+  --primary-light: #eef2ff;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-500: #64748b;
+  --gray-700: #334155;
+  --gray-900: #0f172a;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --radius: 8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; color: var(--gray-900); line-height: 1.7; background: var(--gray-50); }
+.container { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+
+/* Header */
+.manual-header { text-align: center; padding: 48px 0 36px; border-bottom: 1px solid var(--gray-200); margin-bottom: 36px; }
+.manual-header h1 { font-size: 28px; font-weight: 700; color: var(--gray-900); }
+.manual-header .subtitle { font-size: 15px; color: var(--gray-500); margin-top: 8px; }
+.manual-header .meta { font-size: 13px; color: var(--gray-500); margin-top: 16px; }
+
+/* TOC */
+.toc { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 24px 32px; margin-bottom: 36px; }
+.toc h2 { font-size: 16px; margin-bottom: 12px; color: var(--gray-700); }
+.toc ol { padding-left: 20px; }
+.toc li { margin: 4px 0; }
+.toc a { color: var(--primary); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+/* Sections */
+.section { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 24px; }
+.section h2 { font-size: 20px; font-weight: 700; color: var(--gray-900); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--primary); display: inline-block; }
+.section h3 { font-size: 16px; font-weight: 600; color: var(--gray-700); margin: 20px 0 10px; }
+.section h4 { font-size: 14px; font-weight: 600; color: var(--gray-700); margin: 16px 0 8px; }
+.section p { margin: 8px 0; font-size: 14px; }
+.section ul, .section ol { padding-left: 20px; margin: 8px 0; }
+.section li { font-size: 14px; margin: 4px 0; }
+
+/* Special blocks */
+.tip { background: var(--primary-light); border-left: 3px solid var(--primary); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; margin: 12px 0; font-size: 13px; }
+.warn { background: #fef3c7; border-left: 3px solid var(--warning); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; margin: 12px 0; font-size: 13px; }
+.danger { background: #fef2f2; border-left: 3px solid var(--danger); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; margin: 12px 0; font-size: 13px; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+th, td { border: 1px solid var(--gray-200); padding: 8px 12px; text-align: left; }
+th { background: var(--gray-100); font-weight: 600; color: var(--gray-700); }
+tr:nth-child(even) { background: var(--gray-50); }
+
+/* Tags */
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+.tag-admin { background: #dbeafe; color: #1d4ed8; }
+.tag-sup { background: #fef3c7; color: #92400e; }
+.tag-teacher { background: #dcfce7; color: #166534; }
+
+/* Flow */
+.flow { display: flex; align-items: center; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+.flow-step { background: var(--primary-light); color: var(--primary); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; }
+.flow-arrow { color: var(--gray-500); font-size: 16px; }
+
+/* Footer */
+.manual-footer { text-align: center; padding: 24px 0; color: var(--gray-500); font-size: 12px; border-top: 1px solid var(--gray-200); margin-top: 24px; }
+
+@media print {
+  body { background: #fff; }
+  .container { padding: 20px; }
+  .section { break-inside: avoid; border: none; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="manual-header">
+  <h1>学员档案系统 · 操作手册</h1>
+  <div class="subtitle">中老年硬笔书法 · 学员档案管理系统 v1.0</div>
+  <div class="meta">最后更新：2026-05-21 &nbsp;|&nbsp; 适用范围：全部角色</div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">系统概述与角色权限</a></li>
+    <li><a href="#s2">登录与认证</a></li>
+    <li><a href="#s3">工作台（Dashboard）</a></li>
+    <li><a href="#s4">学员管理</a></li>
+    <li><a href="#s5">学员导入</a></li>
+    <li><a href="#s6">待分配池</a></li>
+    <li><a href="#s7">学员流转</a></li>
+    <li><a href="#s8">聊天记录导入与查看</a></li>
+    <li><a href="#s9">订单管理</a></li>
+    <li><a href="#s10">商机管理</a></li>
+    <li><a href="#s11">组织管理</a></li>
+    <li><a href="#s12">系统管理</a></li>
+    <li><a href="#s13">操作日志</a></li>
+    <li><a href="#s14">个人中心</a></li>
+    <li><a href="#s15">测试账号</a></li>
+    <li><a href="#s16">常见问题</a></li>
+  </ol>
+</div>
+
+<!-- S1: 系统概述 -->
+<div class="section" id="s1">
+  <h2>1. 系统概述与角色权限</h2>
+  <p>学员档案系统是为中老年硬笔书法教育机构设计的学员关系管理工具，核心功能包括：学员档案管理、Excel 批量导入、学员流转、聊天记录分析、订单与商机跟踪。</p>
+
+  <h3>1.1 角色体系</h3>
+  <table>
+    <tr><th>角色</th><th>标签</th><th>所属团队</th><th>核心权限</th></tr>
+    <tr><td>管理员</td><td><span class="tag tag-admin">admin</span></td><td>全部</td><td>全部功能 + 系统管理</td></tr>
+    <tr><td>训练营主管</td><td><span class="tag tag-sup">sup_tc</span></td><td>训练营</td><td>团队学员/流转/订单/商机 + 组织管理</td></tr>
+    <tr><td>训练营班主任</td><td><span class="tag tag-teacher">teacher</span></td><td>训练营</td><td>自己学员/流转/订单/商机</td></tr>
+    <tr><td>陪伴营主管</td><td><span class="tag tag-sup">sup_cc</span></td><td>陪伴营</td><td>团队学员/流转/订单/商机 + 组织管理</td></tr>
+    <tr><td>陪伴营班主任</td><td><span class="tag tag-teacher">teacher</span></td><td>陪伴营</td><td>自己学员/流转/订单/商机</td></tr>
+    <tr><td>会员服务主管</td><td><span class="tag tag-sup">sup_ms</span></td><td>会员服务</td><td>团队学员/流转/订单/商机 + 组织管理</td></tr>
+    <tr><td>会员服务班主任</td><td><span class="tag tag-teacher">teacher</span></td><td>会员服务</td><td>自己学员/流转/订单/商机</td></tr>
+  </table>
+
+  <h3>1.2 数据可见范围</h3>
+  <table>
+    <tr><th>角色</th><th>学员可见范围</th><th>日志可见范围</th></tr>
+    <tr><td>管理员</td><td>全部学员</td><td>全部日志</td></tr>
+    <tr><td>主管</td><td>本团队全部学员</td><td>本团队日志 + 自己日志</td></tr>
+    <tr><td>班主任</td><td>自己负责的学员</td><td>仅自己日志</td></tr>
+  </table>
+  <div class="tip">数据可见范围由后端 DataScope 拦截器自动控制，前端菜单也会根据角色隐藏/显示。</div>
+</div>
+
+<!-- S2: 登录 -->
+<div class="section" id="s2">
+  <h2>2. 登录与认证</h2>
+  <h3>2.1 登录流程</h3>
+  <ol>
+    <li>打开系统网址，进入登录页</li>
+    <li>输入用户名和密码</li>
+    <li>输入图形验证码</li>
+    <li>点击"登录"按钮</li>
+  </ol>
+  <div class="tip">登录成功后，系统会自动记住登录状态（基于 Sa-Token），关闭浏览器后重新打开无需再次登录，直到会话过期。</div>
+
+  <h3>2.2 退出登录</h3>
+  <p>点击右上角头像 → "退出登录"，系统会清除登录状态。</p>
+
+  <h3>2.3 修改密码</h3>
+  <p>点击右上角头像 → "修改密码"，进入个人中心修改。</p>
+</div>
+
+<!-- S3: 工作台 -->
+<div class="section" id="s3">
+  <h2>3. 工作台（Dashboard）</h2>
+  <p>登录后默认进入工作台页面，展示关键业务指标概览。</p>
+
+  <h3>3.1 统计卡片</h3>
+  <table>
+    <tr><th>指标</th><th>说明</th></tr>
+    <tr><td>学员总数</td><td>当前可见范围内的学员总数</td></tr>
+    <tr><td>本期新增</td><td>本自然月新增学员数</td></tr>
+    <tr><td>活跃学员</td><td>近30天有服务记录的学员</td></tr>
+    <tr><td>流转中</td><td>状态为"流转中"的学员数</td></tr>
+    <tr><td>待接收</td><td>等待当前用户接收的流转数</td></tr>
+    <tr><td>订单总额</td><td>近30天订单总金额</td></tr>
+  </table>
+
+  <h3>3.2 数据范围</h3>
+  <ul>
+    <li>管理员：看到全系统数据</li>
+    <li>主管：看到本团队数据</li>
+    <li>班主任：看到自己负责学员的数据</li>
+  </ul>
+</div>
+
+<!-- S4: 学员管理 -->
+<div class="section" id="s4">
+  <h2>4. 学员管理</h2>
+
+  <h3>4.1 学员列表</h3>
+  <p>路径：侧边栏 → 学员 → 学员列表</p>
+  <ul>
+    <li><b>搜索筛选</b>：支持按姓名、手机号、微信号搜索；按团队、阶段、状态、负责人筛选</li>
+    <li><b>列表字段</b>：姓名、手机号、阶段、来源渠道、负责人、状态、创建时间</li>
+    <li><b>操作</b>：查看详情、发起流转（需权限）</li>
+  </ul>
+
+  <h3>4.2 新增学员</h3>
+  <p>路径：学员列表页 → "新增学员"按钮</p>
+  <ol>
+    <li>填写学员基本信息（姓名、手机号、微信号等）</li>
+    <li>选择所属团队、阶段、负责人</li>
+    <li>点击"保存"</li>
+  </ol>
+  <div class="warn">新增学员时，手机号和微信号会与已有学员进行去重校验，重复将提示错误。</div>
+
+  <h3>4.3 学员详情</h3>
+  <p>路径：学员列表 → 点击学员姓名</p>
+  <p>详情页包含 7 个标签页：</p>
+  <table>
+    <tr><th>Tab</th><th>内容</th></tr>
+    <tr><td>基本信息</td><td>姓名、联系方式、阶段、标签等基础档案</td></tr>
+    <tr><td>服务记录</td><td>该学员的服务跟进记录列表</td></tr>
+    <tr><td>标签</td><td>学员标签管理（添加/移除标签）</td></tr>
+    <tr><td>聊天记录</td><td>与该学员的聊天记录查看器（支持搜索、标重点）</td></tr>
+    <tr><td>订单</td><td>关联的订单记录列表</td></tr>
+    <tr><td>商机</td><td>关联的商机记录列表</td></tr>
+    <tr><td>操作日志</td><td>该学员的操作变更历史</td></tr>
+  </table>
+
+  <h3>4.4 服务记录</h3>
+  <p>在学员详情 → 服务记录 Tab，可添加新的服务跟进记录。</p>
+  <ul>
+    <li>记录类型：电话、微信、面谈、其他</li>
+    <li>记录内容：文本描述</li>
+    <li>下次跟进：可选设置下次跟进时间</li>
+  </ul>
+
+  <h3>4.5 学员流转</h3>
+  <p>详见<a href="#s7">第 7 节</a>。</p>
+</div>
+
+<!-- S5: 学员导入 -->
+<div class="section" id="s5">
+  <h2>5. 学员导入</h2>
+  <p>路径：侧边栏 → 学员 → 学员导入</p>
+  <p>支持通过 Excel 文件批量导入学员数据，采用五步流程：</p>
+
+  <div class="flow">
+    <span class="flow-step">① 上传配置</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">② 解析中</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">③ 导入结果</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">④ 错误明细</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">⑤ 完成</span>
+  </div>
+
+  <h3>5.1 下载模板</h3>
+  <p>点击红色<b>「⬇ 下载模板」</b>按钮，获取标准 Excel 模板。模板包含以下字段：</p>
+  <table>
+    <tr><th>分类</th><th>字段</th></tr>
+    <tr><td>基本信息</td><td>学员姓名、微信昵称、手机号、微信号、企微客户ID、城市、年龄段</td></tr>
+    <tr><td>业务属性</td><td>来源渠道、训练营期数、负责人账号、标签、备注</td></tr>
+    <tr><td>V1.2 扩展</td><td>性别、年龄、生日、职业/身份、婚姻家庭情况、是否退休、空闲时间段</td></tr>
+    <tr><td>会员分析</td><td>会员对接日期、初步情况概述、用户状态、活跃度、服务参与度、班级融入度、当前满意度、支付能力初判、价格敏感度、对会员权益最感兴趣点</td></tr>
+  </table>
+  <div class="danger">必须使用系统提供的模板，不得修改表头顺序和名称，否则解析会失败。</div>
+
+  <h3>5.2 上传配置</h3>
+  <ol>
+    <li>点击或拖拽上传 .xlsx 文件（单文件最大 10MB）</li>
+    <li>选择导入类型（新增 / 更新）</li>
+    <li>设置默认值：团队、负责人、主管、阶段、期数、来源渠道</li>
+    <li>选择重复策略：跳过 / 覆盖 / 报错</li>
+    <li>点击"开始导入"</li>
+  </ol>
+
+  <h3>5.3 重复判定规则</h3>
+  <ul>
+    <li><b>手机号匹配</b>：Excel 中的手机号与已有学员手机号相同</li>
+    <li><b>微信号匹配</b>：Excel 中的微信号与已有学员微信号相同</li>
+    <li><b>企微客户ID匹配</b>：Excel 中的企微客户ID与已有学员的相同</li>
+  </ul>
+  <p>匹配到后按重复策略处理：跳过（保留原数据）、覆盖（更新原数据）、报错（标记为错误行）。</p>
+
+  <h3>5.4 批次管理</h3>
+  <p>每次上传生成一个导入批次，可在批次列表查看：批次号、文件名、总数、成功数、重复数、失败数、状态、操作人、耗时。</p>
+</div>
+
+<!-- S6: 待分配池 -->
+<div class="section" id="s6">
+  <h2>6. 待分配池</h2>
+  <p>路径：侧边栏 → 学员 → 待分配池（仅主管和管理员可见）</p>
+  <p>导入时未指定负责人的学员会进入待分配池。</p>
+
+  <h3>6.1 分配操作</h3>
+  <ol>
+    <li>勾选待分配的学员（支持全选）</li>
+    <li>选择目标负责人（下拉选择本团队成员）</li>
+    <li>点击"分配"完成操作</li>
+  </ol>
+  <div class="tip">分配后学员自动从待分配池移出，出现在负责人的学员列表中。</div>
+</div>
+
+<!-- S7: 学员流转 -->
+<div class="section" id="s7">
+  <h2>7. 学员流转</h2>
+  <p>学员流转用于学员在不同负责人、团队或阶段之间的转移。</p>
+
+  <h3>7.1 流转状态机</h3>
+  <div class="flow">
+    <span class="flow-step">待接收</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">已接收</span>
+  </div>
+  <div class="flow">
+    <span class="flow-step">待接收</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">已拒绝</span>
+  </div>
+  <div class="flow">
+    <span class="flow-step">已接收</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">已完成</span>
+  </div>
+
+  <h3>7.2 发起流转</h3>
+  <p>路径：学员详情页 → "发起流转"按钮，或侧边栏 → 流转列表 → 发起流转</p>
+  <ol>
+    <li>选择流转类型：团队内转交 / 跨团队流转 / 阶段变更</li>
+    <li>填写目标团队、目标负责人、目标阶段</li>
+    <li>填写流转原因</li>
+    <li>点击"提交"</li>
+  </ol>
+
+  <h3>7.3 接收流转</h3>
+  <p>路径：侧边栏 → 流转 → 待我接收</p>
+  <ul>
+    <li><b>接收</b>：确认接收学员，学员自动转入自己名下</li>
+    <li><b>拒绝</b>：填写拒绝原因，流转退回给发起人</li>
+  </ul>
+
+  <h3>7.4 我发起的</h3>
+  <p>路径：侧边栏 → 流转 → 我发起的</p>
+  <p>查看自己发起的所有流转记录及其当前状态。</p>
+
+  <h3>7.5 流转列表</h3>
+  <p>路径：侧边栏 → 流转 → 流转列表</p>
+  <p>管理员和主管可查看全部流转记录，班主任仅能查看与自己相关的流转。</p>
+</div>
+
+<!-- S8: 聊天记录 -->
+<div class="section" id="s8">
+  <h2>8. 聊天记录导入与查看</h2>
+
+  <h3>8.1 导入聊天记录</h3>
+  <p>路径：侧边栏 → 聊天 → 聊天记录导入</p>
+
+  <div class="flow">
+    <span class="flow-step">上传 Excel</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">异步解析</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">学员/员工匹配</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">双重去重</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">入库</span>
+  </div>
+
+  <h4>下载模板</h4>
+  <p>点击红色<b>「⬇ 下载聊天记录模板」</b>按钮，获取模板文件。模板包含以下字段：</p>
+  <table>
+    <tr><th>字段</th><th>说明</th></tr>
+    <tr><td>学员手机号</td><td>用于匹配学员（优先级：企微客户ID > 手机号 > 微信号）</td></tr>
+    <tr><td>企微客户ID</td><td>学员在企业微信的客户ID</td></tr>
+    <tr><td>学员微信号</td><td>学员微信ID</td></tr>
+    <tr><td>学员姓名 / 微信昵称</td><td>辅助识别</td></tr>
+    <tr><td>员工姓名 / 员工账号</td><td>用于匹配员工（account → user_id）</td></tr>
+    <tr><td>发送人类型</td><td>员工 / 学员</td></tr>
+    <tr><td>发送人名称</td><td>消息发送者名称</td></tr>
+    <tr><td>消息时间</td><td>消息发送时间</td></tr>
+    <tr><td>消息类型</td><td>当前仅处理 text 类型</td></tr>
+    <tr><td>消息文本内容</td><td>文本消息正文</td></tr>
+    <tr><td>原始消息内容 / 原始消息ID</td><td>用于去重</td></tr>
+    <tr><td>会话ID / 备注</td><td>附加信息</td></tr>
+  </table>
+
+  <h4>导入流程说明</h4>
+  <ol>
+    <li>上传 → 落地文件 → 创建批次（status=parsing）</li>
+    <li>异步线程：EasyExcel 流式读取，每 1000 行一批</li>
+    <li>每批：学员匹配 → 员工匹配 → 计算 MD5 → 双重去重 → 批量入库</li>
+    <li>双重去重：external_message_id + content_hash（MD5）</li>
+    <li>失败行写入 chat_import_error</li>
+    <li>完成后更新批次状态和计数</li>
+  </ol>
+
+  <h3>8.2 查看聊天记录</h3>
+  <p>路径：学员详情 → 聊天记录 Tab</p>
+  <ul>
+    <li><b>搜索</b>：支持全文搜索聊天内容</li>
+    <li><b>标重点</b>：对重要消息标记为"重点"</li>
+    <li><b>筛选</b>：按发送人类型、时间范围筛选</li>
+  </ul>
+</div>
+
+<!-- S9: 订单管理 -->
+<div class="section" id="s9">
+  <h2>9. 订单管理</h2>
+  <p>路径：侧边栏 → 业务 → 订单</p>
+
+  <h3>9.1 订单列表</h3>
+  <ul>
+    <li>支持按学员姓名、订单状态、时间范围筛选</li>
+    <li>列表字段：订单号、学员、产品名称、金额、状态、创建时间</li>
+  </ul>
+
+  <h3>9.2 新建订单</h3>
+  <ol>
+    <li>选择学员（搜索输入）</li>
+    <li>填写产品名称、金额、备注</li>
+    <li>选择订单状态（待付款 / 已付款 / 已退款）</li>
+    <li>点击"保存"</li>
+  </ol>
+  <div class="tip">新建订单后，系统会自动同步学员的 deal_status 字段（意向 → 付费 → 续费）。</div>
+
+  <h3>9.3 订单状态</h3>
+  <table>
+    <tr><th>状态</th><th>说明</th></tr>
+    <tr><td>待付款</td><td>订单已创建，等待付款</td></tr>
+    <tr><td>已付款</td><td>学员已完成付款</td></tr>
+    <tr><td>已退款</td><td>订单已退款</td></tr>
+  </table>
+</div>
+
+<!-- S10: 商机管理 -->
+<div class="section" id="s10">
+  <h2>10. 商机管理</h2>
+  <p>路径：侧边栏 → 业务 → 商机</p>
+
+  <h3>10.1 商机列表</h3>
+  <ul>
+    <li>支持按学员姓名、商机状态筛选</li>
+    <li>列表字段：学员、商机类型、描述、状态、预计金额、创建时间</li>
+  </ul>
+
+  <h3>10.2 新建商机</h3>
+  <ol>
+    <li>选择学员</li>
+    <li>选择商机类型（续费 / 升级 / 转介绍 / 其他）</li>
+    <li>填写描述、预计金额</li>
+    <li>选择状态（初步接触 / 需求确认 / 报价 / 赢单 / 输单）</li>
+    <li>点击"保存"</li>
+  </ol>
+
+  <h3>10.3 商机状态</h3>
+  <table>
+    <tr><th>状态</th><th>说明</th></tr>
+    <tr><td>初步接触</td><td>刚发现商机机会</td></tr>
+    <tr><td>需求确认</td><td>已确认学员有对应需求</td></tr>
+    <tr><td>报价</td><td>已向学员报价</td></tr>
+    <tr><td>赢单</td><td>商机成功转化</td></tr>
+    <tr><td>输单</td><td>商机未能转化</td></tr>
+  </table>
+</div>
+
+<!-- S11: 组织管理 -->
+<div class="section" id="s11">
+  <h2>11. 组织管理</h2>
+  <p>组织管理模块仅管理员和主管可见。</p>
+
+  <h3>11.1 团队管理</h3>
+  <p>路径：侧边栏 → 组织 → 团队管理（仅管理员可见）</p>
+  <ul>
+    <li>查看所有团队列表</li>
+    <li>新增/编辑团队：名称、描述</li>
+    <li>查看团队成员</li>
+  </ul>
+
+  <h3>11.2 主管成员关系</h3>
+  <p>路径：侧边栏 → 组织 → 主管成员关系</p>
+  <ul>
+    <li>查看当前主管-成员关系</li>
+    <li>变更主管：选择成员，指定新主管</li>
+    <li>关闭关系：结束某条主管-成员关系</li>
+    <li>历史记录：查看主管成员关系变更历史</li>
+  </ul>
+  <div class="tip">变更主管会自动记录历史，包含变更原因和操作人。</div>
+
+  <h3>11.3 数据授权</h3>
+  <p>路径：侧边栏 → 组织 → 数据授权</p>
+  <ul>
+    <li>查看当前数据授权规则</li>
+    <li>新增授权：指定员工 + 被授权的团队/学员范围</li>
+    <li>撤销授权</li>
+  </ul>
+  <div class="warn">数据授权允许特定员工跨团队查看学员数据，请谨慎操作。</div>
+</div>
+
+<!-- S12: 系统管理 -->
+<div class="section" id="s12">
+  <h2>12. 系统管理</h2>
+  <p>系统管理模块仅管理员可见。</p>
+
+  <h3>12.1 员工管理</h3>
+  <p>路径：侧边栏 → 系统 → 员工管理</p>
+  <ul>
+    <li>查看所有员工列表</li>
+    <li>新增员工：用户名、密码、真实姓名、团队、角色</li>
+    <li>编辑员工：修改信息、禁用/启用</li>
+    <li>重置密码</li>
+  </ul>
+
+  <h3>12.2 角色管理</h3>
+  <p>路径：侧边栏 → 系统 → 角色管理</p>
+  <ul>
+    <li>查看系统预定义的 7 个角色</li>
+    <li>查看每个角色拥有的权限点</li>
+  </ul>
+  <div class="tip">角色由系统预定义，暂不支持自定义角色。</div>
+
+  <h3>12.3 权限分配</h3>
+  <p>路径：侧边栏 → 系统 → 权限分配</p>
+  <ul>
+    <li>查看全部权限点列表</li>
+    <li>按角色查看已分配的权限</li>
+    <li>权限点按模块分组：学员、流转、聊天、订单、商机、组织、系统、日志</li>
+  </ul>
+</div>
+
+<!-- S13: 操作日志 -->
+<div class="section" id="s13">
+  <h2>13. 操作日志</h2>
+  <p>路径：侧边栏 → 审计 → 操作日志</p>
+  <p>系统自动记录所有关键操作，用于审计追溯。</p>
+
+  <h3>13.1 日志内容</h3>
+  <table>
+    <tr><th>字段</th><th>说明</th></tr>
+    <tr><td>操作人</td><td>执行操作的员工</td></tr>
+    <tr><td>操作类型</td><td>创建/更新/删除/导入/流转等</td></tr>
+    <tr><td>目标对象</td><td>操作涉及的学员/订单等</td></tr>
+    <tr><td>变更前数据</td><td>操作前的数据快照</td></tr>
+    <tr><td>变更后数据</td><td>操作后的数据快照</td></tr>
+    <tr><td>操作时间</td><td>操作发生的时间</td></tr>
+    <tr><td>IP 地址</td><td>操作来源 IP</td></tr>
+  </table>
+
+  <h3>13.2 日志可见范围</h3>
+  <ul>
+    <li>管理员：查看全部日志</li>
+    <li>主管：查看本团队日志 + 自己的日志</li>
+    <li>班主任：仅查看自己的日志</li>
+  </ul>
+</div>
+
+<!-- S14: 个人中心 -->
+<div class="section" id="s14">
+  <h2>14. 个人中心</h2>
+  <p>路径：右上角头像 → 个人中心</p>
+  <ul>
+    <li>查看个人信息：用户名、姓名、团队、角色</li>
+    <li>修改密码：输入旧密码 → 输入新密码 → 确认新密码</li>
+  </ul>
+</div>
+
+<!-- S15: 测试账号 -->
+<div class="section" id="s15">
+  <h2>15. 测试账号</h2>
+  <table>
+    <tr><th>角色</th><th>用户名</th><th>密码</th><th>姓名</th><th>团队</th></tr>
+    <tr><td><span class="tag tag-admin">管理员</span></td><td>admin</td><td>admin@2026</td><td>李管理员</td><td>全部</td></tr>
+    <tr><td><span class="tag tag-sup">训练营主管</span></td><td>sup_tc</td><td>123456</td><td>王主管</td><td>训练营</td></tr>
+    <tr><td><span class="tag tag-teacher">训练营班主任</span></td><td>teacher_a</td><td>123456</td><td>陈老师</td><td>训练营</td></tr>
+    <tr><td><span class="tag tag-teacher">训练营班主任</span></td><td>teacher_c</td><td>123456</td><td>张老师</td><td>训练营</td></tr>
+    <tr><td><span class="tag tag-teacher">训练营班主任</span></td><td>teacher_d</td><td>123456</td><td>李老师</td><td>训练营</td></tr>
+    <tr><td><span class="tag tag-sup">陪伴营主管</span></td><td>sup_cc</td><td>123456</td><td>刘主管</td><td>陪伴营</td></tr>
+    <tr><td><span class="tag tag-teacher">陪伴营班主任</span></td><td>teacher_b</td><td>123456</td><td>王老师</td><td>陪伴营</td></tr>
+    <tr><td><span class="tag tag-teacher">陪伴营班主任</span></td><td>teacher_e</td><td>123456</td><td>周老师</td><td>陪伴营</td></tr>
+    <tr><td><span class="tag tag-sup">会员服务主管</span></td><td>sup_ms</td><td>123456</td><td>赵主管</td><td>会员服务</td></tr>
+    <tr><td><span class="tag tag-teacher">会员服务班主任</span></td><td>teacher_f</td><td>123456</td><td>钱老师</td><td>会员服务</td></tr>
+    <tr><td><span class="tag tag-teacher">会员服务班主任</span></td><td>teacher_g</td><td>123456</td><td>孙老师</td><td>会员服务</td></tr>
+  </table>
+  <div class="danger">以上为测试账号，正式环境请务必修改默认密码。</div>
+</div>
+
+<!-- S16: FAQ -->
+<div class="section" id="s16">
+  <h2>16. 常见问题</h2>
+
+  <h3>Q1: 上传 Excel 报错"文件格式不正确"？</h3>
+  <p>系统仅支持 .xlsx 格式（Excel 2007+），不支持 .xls。请将文件另存为 .xlsx 后重试。</p>
+
+  <h3>Q2: 导入学员时提示"重复"怎么办？</h3>
+  <p>系统根据手机号、微信号、企微客户ID 进行去重。如选择"跳过"策略，重复行会被跳过不导入；如选择"覆盖"，会用 Excel 数据更新已有记录；如选择"报错"，重复行会记入错误明细。</p>
+
+  <h3>Q3: 聊天记录导入后找不到对应学员？</h3>
+  <p>聊天记录匹配学员的优先级：企微客户ID > 手机号 > 微信号。请确保 Excel 中至少填写了其中一个字段，且与系统中学员信息一致。</p>
+
+  <h3>Q4: 发起流转后对方没有收到？</h3>
+  <p>请检查：① 目标负责人是否为同一团队或跨团队流转是否正确；② 对方登录后在"待我接收"中查看；③ 确认流转状态为"待接收"而非"已拒绝"。</p>
+
+  <h3>Q5: 主管看不到某些学员？</h3>
+  <p>主管只能看到本团队的学员。如需查看其他团队学员，需通过"数据授权"功能授权。</p>
+
+  <h3>Q6: 班主任能否查看聊天记录？</h3>
+  <p>可以。班主任可查看自己负责学员的聊天记录，支持搜索和标重点。</p>
+
+  <h3>Q7: 订单和商机有什么区别？</h3>
+  <p><b>订单</b>是已发生的交易记录（已付款/待付款/已退款），<b>商机</b>是潜在的销售机会（初步接触→赢单/输单）。商机可以转化为订单。</p>
+
+  <h3>Q8: 操作日志能删除吗？</h3>
+  <p>操作日志不可删除，仅可查看。管理员可查看全部日志，主管查看团队日志，班主任查看自己日志。</p>
+
+  <h3>Q9: 忘记密码怎么办？</h3>
+  <p>请联系管理员重置密码。管理员可在"员工管理"页面点击"重置密码"按钮。</p>
+
+  <h3>Q10: 上传文件大小有限制吗？</h3>
+  <table>
+    <tr><th>导入类型</th><th>文件大小限制</th><th>条数限制</th></tr>
+    <tr><td>学员导入</td><td>10MB</td><td>—</td></tr>
+    <tr><td>聊天记录导入</td><td>50MB</td><td>10 万条</td></tr>
+  </table>
+</div>
+
+</div>
+
+<div class="manual-footer">
+  学员档案系统 v1.0 · 操作手册 · 2026
+</div>
+</body>
+</html>

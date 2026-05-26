@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>团队管理</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'system-team', breadcrumb:'<a href="../index.html">原型导航</a> / 组织 / <b>团队管理</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">🏢 团队管理</div>
+      <div class="page-subtitle">3 个核心团队 · 数据库表 org_team</div>
+    </div>
+    <button class="btn btn-primary">➕ 新增团队</button>
+  </div>
+
+  <div class="three-col">
+    <div class="card" style="border-top:3px solid #6366f1">
+      <div class="flex items-center gap-2 mb-3">
+        <div style="width:40px;height:40px;border-radius:8px;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-size:20px">🏕️</div>
+        <div>
+          <div style="font-weight:600;font-size:16px">训练营</div>
+          <div class="text-sm text-muted">training_camp</div>
+        </div>
+      </div>
+      <div class="dl">
+        <dt>团队编码</dt><dd>training_camp</dd>
+        <dt>主管</dt><dd>王主管</dd>
+        <dt>班主任</dt><dd>3 人</dd>
+        <dt>当前学员</dt><dd>847 人</dd>
+        <dt>本月新增</dt><dd>+ 142</dd>
+      </div>
+      <div class="flex gap-2 mt-4">
+        <button class="btn btn-default btn-sm">编辑</button>
+        <button class="btn btn-default btn-sm">查看成员</button>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:3px solid #10b981">
+      <div class="flex items-center gap-2 mb-3">
+        <div style="width:40px;height:40px;border-radius:8px;background:#d1fae5;display:flex;align-items:center;justify-content:center;font-size:20px">🌿</div>
+        <div>
+          <div style="font-weight:600;font-size:16px">陪伴营</div>
+          <div class="text-sm text-muted">companion_camp</div>
+        </div>
+      </div>
+      <div class="dl">
+        <dt>团队编码</dt><dd>companion_camp</dd>
+        <dt>主管</dt><dd>刘主管</dd>
+        <dt>班主任</dt><dd>2 人</dd>
+        <dt>当前学员</dt><dd>523 人</dd>
+        <dt>本月新增</dt><dd>+ 89</dd>
+      </div>
+      <div class="flex gap-2 mt-4">
+        <button class="btn btn-default btn-sm">编辑</button>
+        <button class="btn btn-default btn-sm">查看成员</button>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:3px solid #f59e0b">
+      <div class="flex items-center gap-2 mb-3">
+        <div style="width:40px;height:40px;border-radius:8px;background:#fef3c7;display:flex;align-items:center;justify-content:center;font-size:20px">💎</div>
+        <div>
+          <div style="font-weight:600;font-size:16px">会员服务</div>
+          <div class="text-sm text-muted">member_service</div>
+        </div>
+      </div>
+      <div class="dl">
+        <dt>团队编码</dt><dd>member_service</dd>
+        <dt>主管</dt><dd>赵主管</dd>
+        <dt>班主任</dt><dd>2 人</dd>
+        <dt>当前学员</dt><dd>198 人</dd>
+        <dt>本月新增</dt><dd>+ 23</dd>
+      </div>
+      <div class="flex gap-2 mt-4">
+        <button class="btn btn-default btn-sm">编辑</button>
+        <button class="btn btn-default btn-sm">查看成员</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>导入结果 · IB202605090001</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'student-import', breadcrumb:'<a href="../index.html">原型导航</a> / <a href="student-import.html">学员导入</a> / <b>导入结果</b>'});</script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <header class="header" id="header"></header>
+  <main class="main">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">📊 导入结果对比</div>
+        <div class="page-subtitle">批次号 IB202605090001 · 操作人 李管理员 · 完成时间 2026-05-09 14:18:32</div>
+      </div>
+      <div class="flex gap-2">
+        <a href="student-import.html" class="btn btn-default">← 返回导入</a>
+        <button class="btn btn-default">⬇️ 下载错误明细</button>
+      </div>
+    </div>
+
+    <!-- 步骤条 -->
+    <div class="steps">
+      <div class="step done"><div class="step-num">✓</div><div class="step-label">配置导入参数</div></div>
+      <div class="step done"><div class="step-num">✓</div><div class="step-label">异步解析中</div></div>
+      <div class="step active"><div class="step-num">3</div><div class="step-label">结果对比</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-label">错误明细</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-label">入库成功</div></div>
+    </div>
+
+    <!-- 总览 -->
+    <div class="card">
+      <div class="card-title mb-4">📊 总览</div>
+      <div class="stat-grid">
+        <div class="stat-card" style="background:linear-gradient(135deg,#eef2ff,#fff);">
+          <div class="stat-label">总行数</div>
+          <div class="stat-value">500</div>
+          <div class="stat-trend">本次导入</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#d1fae5,#fff);">
+          <div class="stat-label">✅ 成功入库</div>
+          <div class="stat-value text-success">387</div>
+          <div class="stat-trend">77.4%</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#fef3c7,#fff);">
+          <div class="stat-label">⚠️ 重复跳过</div>
+          <div class="stat-value text-warning">68</div>
+          <div class="stat-trend">13.6%</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#fee2e2,#fff);">
+          <div class="stat-label">❌ 失败</div>
+          <div class="stat-value text-danger">23</div>
+          <div class="stat-trend">4.6%</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#fce7f3,#fff);">
+          <div class="stat-label">📦 进入待分配池</div>
+          <div class="stat-value" style="color:#be185d;">22</div>
+          <div class="stat-trend">需主管分配</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 五分类 -->
+    <div class="card mt-4">
+      <div class="card-title mb-4">📋 详细分布（点击下钻）</div>
+
+      <div style="display:grid;gap:10px">
+
+        <div style="border:1px solid var(--gray-200); border-radius:8px; overflow:hidden;">
+          <div style="padding:14px 16px;background:var(--success-light); border-bottom:1px solid var(--gray-100); display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span style="font-size:18px">✅</span>
+              <b>成功 (387)</b> &nbsp;<span class="text-muted text-sm">行内匹配 230 · 批次默认匹配 135 · 进入待分配池 22</span>
+            </div>
+            <a href="student-list.html" class="btn btn-text btn-sm">查看学员 →</a>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--gray-200); border-radius:8px;">
+          <div style="padding:14px 16px;background:var(--warning-light);display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span style="font-size:18px">⚠️</span>
+              <b>重复 - 已在你手中 - 已跳过 (45)</b> &nbsp;<span class="text-muted text-sm">按重复策略"更新基础信息"处理</span>
+            </div>
+            <a href="#" class="btn btn-text btn-sm">查看 Excel 行号 →</a>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--gray-200); border-radius:8px;">
+          <div style="padding:14px 16px;background:var(--warning-light);display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span style="font-size:18px">⚠️</span>
+              <b>重复 - 已在他人手中 - 阻断 (18)</b> &nbsp;<span class="text-muted text-sm">绝不静默改 owner，需走流转流程</span>
+            </div>
+            <div class="flex gap-2">
+              <a href="#" class="btn btn-text btn-sm">查看明细</a>
+              <a href="transfer-create.html" class="btn btn-default btn-sm">📨 申请流转</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--gray-200); border-radius:8px;">
+          <div style="padding:14px 16px;background:var(--warning-light);display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span style="font-size:18px">⚠️</span>
+              <b>重复 - 已进入后续阶段 - 阻断 (5)</b> &nbsp;<span class="text-muted text-sm">已在陪伴营/会员服务，建议用商机/标签承载</span>
+            </div>
+            <a href="#" class="btn btn-text btn-sm">查看明细</a>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--gray-200); border-radius:8px;">
+          <div style="padding:14px 16px;background:var(--danger-light);display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span style="font-size:18px">❌</span>
+              <b>失败 (23)</b> &nbsp;<span class="text-muted text-sm">手机号格式错 12 · 必填字段缺失 8 · 负责人账号不存在 3</span>
+            </div>
+            <button class="btn btn-default btn-sm">⬇️ 下载错误明细 Excel</button>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--gray-200); border-radius:8px;">
+          <div style="padding:14px 16px;background:#fce7f3;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span style="font-size:18px">📦</span>
+              <b>进入待分配池 (22)</b> &nbsp;<span class="text-muted text-sm">未匹配负责人，待主管批量分配</span>
+            </div>
+            <a href="student-unassigned.html" class="btn btn-primary btn-sm">立即分配 →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 错误明细 -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">❌ 错误明细（前 10 条）</div>
+        <button class="btn btn-default btn-sm">⬇️ 下载完整 Excel</button>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Excel 行号</th>
+            <th>错误类型</th>
+            <th>原始数据快照</th>
+            <th>错误说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2</td>
+            <td><span class="tag tag-danger">duplicate_other_owner</span></td>
+            <td>姓名:张阿姨; 手机号:13888889999</td>
+            <td>已在 王老师 (teacher_b) 手中（陪伴营），需走流转流程</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><span class="tag tag-danger">phone_format_error</span></td>
+            <td>姓名:李大爷; 手机号:1591234</td>
+            <td>手机号格式不正确（应为 11 位）</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><span class="tag tag-danger">duplicate_advanced_stage</span></td>
+            <td>姓名:王婶婶; 微信号:wang_001</td>
+            <td>该学员已进入会员服务阶段，请用商机/标签/服务记录承载新信息</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td><span class="tag tag-danger">missing_required</span></td>
+            <td>微信昵称:春风; 城市:北京</td>
+            <td>缺失"姓名"且未提供手机号/微信号/企微ID 任一识别字段</td>
+          </tr>
+          <tr>
+            <td>17</td>
+            <td><span class="tag tag-danger">owner_not_found</span></td>
+            <td>姓名:陈爷爷; 负责人账号:teacher_xx</td>
+            <td>"teacher_xx" 不是有效用户账号</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

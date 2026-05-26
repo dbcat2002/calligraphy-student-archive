@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>原型导航 · 中老年硬笔书法学员档案系统</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="main" style="max-width: 1280px; margin: 0 auto; padding: 32px;">
+
+  <div class="index-hero">
+    <h1>🖋️ 中老年硬笔书法学员档案系统</h1>
+    <p>面向中老年硬笔书法私域转化链路的学员全生命周期档案与交接系统 — 围绕学员归属、流转、可追溯的协作骨架。</p>
+    <div class="index-meta">
+      <div><b>30+</b><span>原型页面</span></div>
+      <div><b>7</b><span>核心场景 (S1-S7)</span></div>
+      <div><b>3</b><span>角色视图</span></div>
+      <div><b>v1.0</b><span>原型版本</span></div>
+    </div>
+  </div>
+
+  <div class="banner banner-info" style="margin-bottom:24px">
+    <span style="font-size:18px">💡</span>
+    <div>
+      <b>使用说明：</b>原型支持顶部"切换视角"（管理员 / 主管 / 班主任），同一页面在不同视角下展示不同的数据和操作权限。所有按钮均可点击，覆盖完整业务流程。
+      <br>建议从 <b>登录页</b> 或 <b>Dashboard</b> 开始体验。重点查看 P0 核心场景 S1-S3，是本系统的设计核心。
+    </div>
+  </div>
+
+  <!-- P0 核心场景 -->
+  <div class="proto-section">
+    <h2><span class="dot" style="background:#ef4444"></span>🔴 P0 核心场景（必看 · 最能体现系统设计精髓）</h2>
+    <div class="proto-grid">
+      <a href="pages/scenario-s1-three-roles.html" class="proto-card priority-p0">
+        <span class="pc-num">S1 · P0</span>
+        <h3>三角色视图差异</h3>
+        <p>同一学员"张阿姨"在管理员 / 主管 / 班主任三种视角下的视觉差异，左中右并排对比。</p>
+        <div class="pc-tags"><span class="tag tag-danger">权限</span><span class="tag tag-info">必看</span></div>
+      </a>
+      <a href="pages/scenario-s2-transfer-flow.html" class="proto-card priority-p0">
+        <span class="pc-num">S2 · P0</span>
+        <h3>流转全流程 T0→T3 步进</h3>
+        <p>把流转的状态变化、数据库变化、视图变化用同一组数据贯穿，含数据流面板。</p>
+        <div class="pc-tags"><span class="tag tag-danger">流转</span><span class="tag tag-warning">状态机</span></div>
+      </a>
+      <a href="pages/scenario-s3-readonly.html" class="proto-card priority-p0">
+        <span class="pc-num">S3 · P0</span>
+        <h3>历史承接人有限只读视图</h3>
+        <p>班主任 A 在流转前 vs 流转后对同一学员的视图对比，含联系方式脱敏。</p>
+        <div class="pc-tags"><span class="tag tag-danger">权限</span><span class="tag tag-warning">脱敏</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- P1 场景 -->
+  <div class="proto-section">
+    <h2><span class="dot" style="background:#f59e0b"></span>🟡 P1 重要场景</h2>
+    <div class="proto-grid">
+      <a href="pages/student-import.html" class="proto-card priority-p1">
+        <span class="pc-num">S4 · P1</span>
+        <h3>学员导入五屏流程</h3>
+        <p>配置 → 解析中 → 结果对比 → 错误明细 → 入库成功的完整向导。</p>
+      </a>
+      <a href="pages/chat-viewer.html" class="proto-card priority-p1">
+        <span class="pc-num">S5 · P1</span>
+        <h3>ChatViewer 类微信组件</h3>
+        <p>左会话列表 + 右消息区，员工右学员左、系统居中、关键词高亮、重点标记。</p>
+      </a>
+      <a href="pages/student-unassigned.html" class="proto-card priority-p1">
+        <span class="pc-num">S6 · P1</span>
+        <h3>待分配池 + 主管批量分配</h3>
+        <p>勾选学员 → 选择班主任 → 批量分配 → 实时进度 + 完成提示。</p>
+      </a>
+      <a href="pages/dashboard.html" class="proto-card priority-p2">
+        <span class="pc-num">S7 · P2</span>
+        <h3>管理员 Dashboard</h3>
+        <p>活跃学员、本周流转、待接收、各团队分布等概览数据。</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- 学员模块 -->
+  <div class="proto-section">
+    <h2><span class="dot"></span>👥 学员模块</h2>
+    <div class="proto-grid">
+      <a href="pages/student-list.html" class="proto-card">
+        <span class="pc-num">学员</span>
+        <h3>学员列表</h3>
+        <p>多维度筛选、分页、批量操作；不同角色看到不同数据范围。</p>
+      </a>
+      <a href="pages/student-detail.html" class="proto-card">
+        <span class="pc-num">学员</span>
+        <h3>学员详情（7 Tab）</h3>
+        <p>概览/服务记录/聊天/流转历史/订单/商机/操作日志。</p>
+      </a>
+      <a href="pages/student-create.html" class="proto-card">
+        <span class="pc-num">学员</span>
+        <h3>新增学员</h3>
+        <p>基础信息、阶段、团队、负责人、标签等。</p>
+      </a>
+      <a href="pages/student-import.html" class="proto-card">
+        <span class="pc-num">导入</span>
+        <h3>学员 Excel 导入</h3>
+        <p>含三种重复处理策略与导入结果分类。</p>
+      </a>
+      <a href="pages/student-import-result.html" class="proto-card">
+        <span class="pc-num">导入</span>
+        <h3>导入结果对比</h3>
+        <p>成功 / 重复跳过 / 重复阻断 / 失败 / 待分配池五分类。</p>
+      </a>
+      <a href="pages/student-unassigned.html" class="proto-card">
+        <span class="pc-num">导入</span>
+        <h3>待分配池</h3>
+        <p>主管批量分配学员给班主任。</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- 流转模块 -->
+  <div class="proto-section">
+    <h2><span class="dot"></span>📨 流转模块（核心状态机）</h2>
+    <div class="proto-grid">
+      <a href="pages/transfer-list.html" class="proto-card">
+        <span class="pc-num">流转</span>
+        <h3>流转列表</h3>
+        <p>全部流转单查询，状态筛选。</p>
+      </a>
+      <a href="pages/transfer-pending.html" class="proto-card">
+        <span class="pc-num">流转</span>
+        <h3>待我接收</h3>
+        <p>接收 / 退回 / 查看详情。</p>
+      </a>
+      <a href="pages/transfer-initiated.html" class="proto-card">
+        <span class="pc-num">流转</span>
+        <h3>我发起的</h3>
+        <p>跟踪流转状态变化。</p>
+      </a>
+      <a href="pages/transfer-detail.html" class="proto-card">
+        <span class="pc-num">流转</span>
+        <h3>流转单详情</h3>
+        <p>状态时间线 + 学员快照 + 阶段总结。</p>
+      </a>
+      <a href="pages/transfer-create.html" class="proto-card">
+        <span class="pc-num">流转</span>
+        <h3>发起流转</h3>
+        <p>选择目标 + 阶段总结 + 风险提示 + 下一步建议。</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- 聊天模块 -->
+  <div class="proto-section">
+    <h2><span class="dot"></span>💬 聊天记录</h2>
+    <div class="proto-grid">
+      <a href="pages/chat-import.html" class="proto-card">
+        <span class="pc-num">聊天</span>
+        <h3>聊天导入</h3>
+        <p>Excel 上传 → 异步解析 → 双重去重 → 入库。</p>
+      </a>
+      <a href="pages/chat-viewer.html" class="proto-card">
+        <span class="pc-num">聊天</span>
+        <h3>ChatViewer 类微信</h3>
+        <p>分组、搜索、标重点、虚拟滚动。</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- 系统管理 -->
+  <div class="proto-section">
+    <h2><span class="dot"></span>⚙️ 组织 / 系统管理</h2>
+    <div class="proto-grid">
+      <a href="pages/system-employee.html" class="proto-card">
+        <span class="pc-num">系统</span>
+        <h3>员工管理</h3>
+        <p>新建员工、分配团队/角色、禁用、重置密码。</p>
+      </a>
+      <a href="pages/system-role.html" class="proto-card">
+        <span class="pc-num">系统</span>
+        <h3>角色管理</h3>
+        <p>7 个内置角色 + 自定义角色。</p>
+      </a>
+      <a href="pages/system-permission.html" class="proto-card">
+        <span class="pc-num">系统</span>
+        <h3>权限分配</h3>
+        <p>角色 × 权限点矩阵分配。</p>
+      </a>
+      <a href="pages/system-team.html" class="proto-card">
+        <span class="pc-num">组织</span>
+        <h3>团队管理</h3>
+        <p>训练营 / 陪伴营 / 会员服务三团队。</p>
+      </a>
+      <a href="pages/system-supervisor.html" class="proto-card">
+        <span class="pc-num">组织</span>
+        <h3>主管成员关系</h3>
+        <p>树形展示 + 关系变更历史。</p>
+      </a>
+      <a href="pages/system-grant.html" class="proto-card">
+        <span class="pc-num">组织</span>
+        <h3>数据授权</h3>
+        <p>临时授权某用户查看特定学员或团队。</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- 业务模块 -->
+  <div class="proto-section">
+    <h2><span class="dot"></span>💰 业务 / 审计</h2>
+    <div class="proto-grid">
+      <a href="pages/order-list.html" class="proto-card">
+        <span class="pc-num">业务</span>
+        <h3>订单</h3>
+        <p>订单 CRUD + 同步学员成交状态。</p>
+      </a>
+      <a href="pages/opportunity-list.html" class="proto-card">
+        <span class="pc-num">业务</span>
+        <h3>商机</h3>
+        <p>意向跟踪、预期金额、下一步动作。</p>
+      </a>
+      <a href="pages/log-operation.html" class="proto-card">
+        <span class="pc-num">审计</span>
+        <h3>操作日志</h3>
+        <p>所有关键动作 before/after diff，可追溯不可抵赖。</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- 入口 -->
+  <div class="proto-section">
+    <h2><span class="dot"></span>🔑 入口</h2>
+    <div class="proto-grid">
+      <a href="pages/login.html" class="proto-card">
+        <span class="pc-num">入口</span>
+        <h3>登录页</h3>
+        <p>账号密码登录、记住我、忘记密码。</p>
+      </a>
+      <a href="pages/dashboard.html" class="proto-card">
+        <span class="pc-num">入口</span>
+        <h3>工作台 / Dashboard</h3>
+        <p>统计概览、待办、最近活动。</p>
+      </a>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:24px; color:var(--gray-500); font-size:13px;">
+    硬笔书法事业部 · 数字化小组 &nbsp;|&nbsp; 一期 V1.0 · 原型阶段 &nbsp;|&nbsp; 内部使用，未经授权不得外传
+  </div>
+
+</div>
+
+</body>
+</html>

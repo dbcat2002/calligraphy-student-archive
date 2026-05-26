@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>流转单详情 · T20260509004</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'transfer-list', breadcrumb:'<a href="../index.html">原型导航</a> / <a href="transfer-list.html">流转列表</a> / <b>T20260509004</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">📋 流转单 T20260509004</div>
+      <div class="page-subtitle">学员 张阿姨 · 成交转下阶段 · 陈老师 → 王老师</div>
+    </div>
+    <div class="flex gap-2">
+      <a href="transfer-list.html" class="btn btn-default">← 返回列表</a>
+      <button class="btn btn-default">💬 发消息</button>
+    </div>
+  </div>
+
+  <div class="banner banner-success">
+    <span>✓</span>
+    <div><b>已接收</b> · 由 王老师 于 2026-05-09 14:32 接收 · 学员归属、阶段、团队、主管均已自动更新 · 原负责人转为有限只读</div>
+  </div>
+
+  <div class="two-col">
+    <!-- 左：详情 -->
+    <div class="card">
+      <div class="card-title mb-4">基本信息</div>
+      <div class="dl">
+        <dt>流转单号</dt><dd>T20260509004</dd>
+        <dt>状态</dt><dd><span class="tag tag-success">已接收</span></dd>
+        <dt>类型</dt><dd><span class="tag tag-info">成交转下阶段</span></dd>
+        <dt>是否成交</dt><dd><span class="tag tag-success">已成交（980 套餐）</span></dd>
+        <dt>关联订单</dt><dd><a href="order-list.html">O20260509088</a> · ¥980 · 已支付</dd>
+        <dt>发起人</dt><dd>陈老师 · 训练营 · 王主管下属</dd>
+        <dt>接收人</dt><dd>王老师 · 陪伴营 · 刘主管下属</dd>
+        <dt>发起时间</dt><dd>2026-05-09 13:45</dd>
+        <dt>接收时间</dt><dd>2026-05-09 14:32</dd>
+      </div>
+
+      <div class="divider"></div>
+      <div class="card-title mb-3">学员快照（发起时）</div>
+      <div class="dl">
+        <dt>学员</dt><dd><a href="student-detail.html">张阿姨</a> (S20260308000123)</dd>
+        <dt>原阶段</dt><dd>训练营 → 陪伴营</dd>
+        <dt>原团队</dt><dd>训练营 → 陪伴营</dd>
+        <dt>原负责人</dt><dd>陈老师 → 王老师</dd>
+        <dt>原主管</dt><dd>王主管 → 刘主管</dd>
+      </div>
+    </div>
+
+    <!-- 右：流转内容 -->
+    <div class="card">
+      <div class="card-title mb-3">📋 阶段总结</div>
+      <div style="font-size:13.5px;line-height:1.8;color:var(--gray-700);">
+        张阿姨在训练营 21 天内完成全部基础笔画练习，主动询问陪伴营进阶内容。已购买 980 套餐，备注：希望尽快开始陪伴营，孩子周末会陪她练。强意向 A，无价格敏感。直播时主动发言"老师我也想学"，添加好友后第一周即报名 7 天体验营。
+      </div>
+
+      <div class="divider"></div>
+      <div class="card-title mb-3">⚠️ 风险提示</div>
+      <div style="font-size:13.5px;line-height:1.8;color:var(--gray-700);">
+        手部偶有抖动，需关注书写时手腕支撑；家中独居，需主动 1v1 沟通建立信任。建议陪伴营第 1 周即安排 30 分钟语音沟通。
+      </div>
+
+      <div class="divider"></div>
+      <div class="card-title mb-3">🎯 下一步建议</div>
+      <div style="font-size:13.5px;line-height:1.8;color:var(--gray-700);">
+        第 1 周：1v1 个性化辅导（重点：手腕支撑姿势）；第 2 周：作品打卡 + 鼓励；第 3 周：推 3980 升级（学员家人支持，预算充裕，预期成交概率 70%）。
+      </div>
+    </div>
+  </div>
+
+  <!-- 状态时间线 -->
+  <div class="card mt-4">
+    <div class="card-title mb-4">⏱️ 状态变化时间线（stu_transfer_log）</div>
+    <div class="timeline">
+      <div class="timeline-item success">
+        <div class="timeline-time">2026-05-09 14:32:11</div>
+        <div class="timeline-title">accept · 王老师 接收流转 (pending → accepted)</div>
+        <div class="timeline-desc">系统已自动：① 关闭旧 owner_history #304；② 新增 #305 (owner=王老师, source_type=transfer)；③ 同步学员主表 4 字段；④ 跨阶段同步 stage_history；⑤ 写日志 #5021</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">2026-05-09 13:45:08</div>
+        <div class="timeline-title">submit · 陈老师 提交流转 (draft → pending)</div>
+        <div class="timeline-desc">系统已自动通知接收人 王老师</div>
+      </div>
+      <div class="timeline-item muted">
+        <div class="timeline-time">2026-05-09 13:30:42</div>
+        <div class="timeline-title">create · 陈老师 创建流转草稿</div>
+        <div class="timeline-desc">学员快照已固化</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 状态机 -->
+  <div class="card mt-4">
+    <div class="card-title mb-4">🔄 流转状态机</div>
+    <div style="display:flex;justify-content:space-around;align-items:center;padding:24px;background:var(--gray-50);border-radius:8px;">
+      <div style="text-align:center">
+        <div style="width:60px;height:60px;border-radius:50%;background:var(--gray-200);color:var(--gray-600);display:flex;align-items:center;justify-content:center;font-weight:600;margin:0 auto 8px;">draft</div>
+        <div class="text-sm">草稿</div>
+      </div>
+      <div style="font-size:24px;color:var(--gray-400)">→</div>
+      <div style="text-align:center">
+        <div style="width:60px;height:60px;border-radius:50%;background:var(--warning);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;margin:0 auto 8px;font-size:11px;">pending</div>
+        <div class="text-sm">待接收</div>
+      </div>
+      <div style="font-size:24px;color:var(--gray-400)">→</div>
+      <div style="text-align:center">
+        <div style="width:60px;height:60px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;margin:0 auto 8px;font-size:11px;box-shadow:0 0 0 4px var(--success-light);">accepted</div>
+        <div class="text-sm font-bold text-success">✓ 已接收（当前）</div>
+      </div>
+    </div>
+    <div class="text-sm text-muted mt-3" style="text-align:center">其他终态：rejected (已退回) · cancelled (已取消)</div>
+  </div>
+
+</main>
+</div>
+</body>
+</html>

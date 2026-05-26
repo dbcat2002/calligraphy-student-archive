@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>我发起的流转</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'transfer-initiated', breadcrumb:'<a href="../index.html">原型导航</a> / 流转 / <b>我发起的</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">📤 我发起的流转</div>
+      <div class="page-subtitle">跟踪您发起的流转状态变化</div>
+    </div>
+    <a href="transfer-create.html" class="btn btn-primary">➕ 发起新流转</a>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active">全部 <span class="count">28</span></div>
+    <div class="tab">草稿 <span class="count">2</span></div>
+    <div class="tab">待接收 <span class="count">3</span></div>
+    <div class="tab">已接收 <span class="count">20</span></div>
+    <div class="tab">已退回 <span class="count">2</span></div>
+    <div class="tab">已取消 <span class="count">1</span></div>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>流转单号</th>
+        <th>学员</th>
+        <th>类型</th>
+        <th>接收人</th>
+        <th>状态</th>
+        <th>发起时间</th>
+        <th>处理时间</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="transfer-detail.html">T20260509004</a></td>
+        <td><a href="student-detail.html">张阿姨</a></td>
+        <td><span class="tag tag-info">成交转下阶段</span></td>
+        <td>王老师 (陪伴营)</td>
+        <td><span class="tag tag-success">已接收</span></td>
+        <td>05-09 13:45</td>
+        <td>05-09 14:32</td>
+        <td class="table-actions"><a href="transfer-detail.html">查看</a></td>
+      </tr>
+      <tr>
+        <td><a href="transfer-detail.html">T20260509003</a></td>
+        <td><a href="student-detail.html">李大爷</a></td>
+        <td><span class="tag tag-info">同团队</span></td>
+        <td>张老师</td>
+        <td><span class="tag tag-warning">待接收</span></td>
+        <td>05-09 13:20</td>
+        <td>—</td>
+        <td class="table-actions"><a href="transfer-detail.html">查看</a><a href="#">取消</a></td>
+      </tr>
+      <tr>
+        <td><a href="transfer-detail.html">T20260509002</a></td>
+        <td><a href="student-detail.html">陈奶奶</a></td>
+        <td><span class="tag tag-info">同团队</span></td>
+        <td>王主管</td>
+        <td><span class="tag tag-danger">已退回</span></td>
+        <td>05-09 11:00</td>
+        <td>05-09 13:45</td>
+        <td class="table-actions"><a href="transfer-detail.html">查看</a><a href="#">重新发起</a></td>
+      </tr>
+      <tr>
+        <td>T20260507009</td>
+        <td>周阿姨</td>
+        <td><span class="tag tag-info">同团队</span></td>
+        <td>张老师</td>
+        <td><span class="tag">已取消</span></td>
+        <td>05-07 11:00</td>
+        <td>05-07 11:30</td>
+        <td class="table-actions"><a href="transfer-detail.html">查看</a></td>
+      </tr>
+      <tr>
+        <td>T20260507008</td>
+        <td>吴阿姨</td>
+        <td><span class="tag tag-info">未成交继续</span></td>
+        <td>李老师</td>
+        <td><span class="tag tag-success">已接收</span></td>
+        <td>05-07 09:00</td>
+        <td>05-07 10:14</td>
+        <td class="table-actions"><a href="transfer-detail.html">查看</a></td>
+      </tr>
+      <tr>
+        <td>—</td>
+        <td>郑爷爷</td>
+        <td><span class="tag tag-info">同团队</span></td>
+        <td>—</td>
+        <td><span class="tag">草稿</span></td>
+        <td>05-06 18:00</td>
+        <td>—</td>
+        <td class="table-actions"><a href="transfer-create.html">编辑</a><a href="#">提交</a><a href="#" class="danger">删除</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>发起流转</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'transfer-list', breadcrumb:'<a href="../index.html">原型导航</a> / 流转 / <b>发起流转</b>'});</script>
+<style>
+.multi-check-group {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.multi-check-item {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 12px; border: 1px solid var(--gray-300); border-radius: 6px;
+  font-size: 13px; cursor: pointer; background: #fff; transition: all .15s;
+}
+.multi-check-item:hover { border-color: var(--primary-500); }
+.multi-check-item.checked {
+  border-color: var(--primary-500); background: var(--primary-50); color: var(--primary-700);
+}
+.multi-check-item input { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">🔄 发起流转</div>
+      <div class="page-subtitle">把学员的归属、跟进数据完整移交给下一位负责人</div>
+    </div>
+  </div>
+
+  <div style="max-width:980px">
+    <!-- 学员选择 -->
+    <div class="card mb-4">
+      <div class="card-title mb-3">① 选择学员</div>
+      <div class="form-row">
+        <label class="label">学员 <span class="required">*</span></label>
+        <select class="select"><option>张阿姨 (S20260308000123) · 138****8889 · 训练营</option></select>
+      </div>
+      <div style="background:var(--gray-50);padding:12px;border-radius:6px;font-size:13px;">
+        <div class="dl" style="grid-template-columns:auto 1fr auto 1fr;">
+          <dt>当前阶段</dt><dd>训练营</dd>
+          <dt>当前负责人</dt><dd>我（陈老师）</dd>
+          <dt>意向</dt><dd>A 强意向</dd>
+          <dt>成交</dt><dd>980 已成交</dd>
+          <dt>用户状态</dt><dd>稳定学习</dd>
+          <dt>已学习</dt><dd>86 天</dd>
+        </div>
+      </div>
+    </div>
+
+    <!-- 流转配置 -->
+    <div class="card mb-4">
+      <div class="card-title mb-3">② 流转目标</div>
+      <div class="form-row">
+        <label class="label">流转类型 <span class="required">*</span></label>
+        <div class="flex gap-2" style="flex-wrap:wrap">
+          <label class="checkbox" style="border:1px solid var(--gray-300);padding:8px 12px;border-radius:6px;"><input type="radio" name="t" /> 同团队（在训练营内换班主任）</label>
+          <label class="checkbox" style="border:1px solid var(--primary-500);padding:8px 12px;border-radius:6px;background:var(--primary-50);"><input type="radio" name="t" checked /> 成交转下阶段（已 980 → 陪伴营）</label>
+          <label class="checkbox" style="border:1px solid var(--gray-300);padding:8px 12px;border-radius:6px;"><input type="radio" name="t" /> 跨团队（陪伴营/会员服务）</label>
+          <label class="checkbox" style="border:1px solid var(--gray-300);padding:8px 12px;border-radius:6px;"><input type="radio" name="t" /> 未成交继续（同阶段换人）</label>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="label">目标团队 <span class="required">*</span></label>
+          <select class="select"><option>陪伴营</option></select>
+        </div>
+        <div class="form-row">
+          <label class="label">目标负责人 <span class="text-sm text-muted">（留空 = 流给该团队主管由其再分配）</span></label>
+          <select class="select"><option>王老师 (teacher_b)</option><option>留空 = 流给陪伴营主管</option></select>
+        </div>
+        <div class="form-row">
+          <label class="label">是否已成交</label>
+          <select class="select"><option>已成交</option><option>未成交</option></select>
+        </div>
+        <div class="form-row">
+          <label class="label">关联订单 <span class="text-sm text-muted">（成交时必填）</span></label>
+          <select class="select"><option>O20260509088 · ¥980 · 已支付</option></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ 优化：阶段总结（改为固定选项 + 少量备注） -->
+    <div class="card mb-4">
+      <div class="card-title mb-3">③ 阶段总结 <span class="required">*</span></div>
+
+      <!-- 当前核心顾虑（多选） -->
+      <div class="form-row">
+        <label class="label">当前核心顾虑 <span class="text-sm text-muted">（多选）</span></label>
+        <div class="multi-check-group">
+          <label class="multi-check-item checked"><input type="checkbox" checked /> 跟不上</label>
+          <label class="multi-check-item"><input type="checkbox" /> 缺信心</label>
+          <label class="multi-check-item"><input type="checkbox" /> 家人反对</label>
+          <label class="multi-check-item"><input type="checkbox" /> 时间不足</label>
+          <label class="multi-check-item checked"><input type="checkbox" checked /> 价格敏感</label>
+        </div>
+      </div>
+
+      <!-- 用户性格（多选） -->
+      <div class="form-row">
+        <label class="label">用户性格 <span class="text-sm text-muted">（多选）</span></label>
+        <div class="multi-check-group">
+          <label class="multi-check-item"><input type="checkbox" /> 慢热</label>
+          <label class="multi-check-item checked"><input type="checkbox" checked /> 需要鼓励</label>
+          <label class="multi-check-item"><input type="checkbox" /> 理性谨慎</label>
+          <label class="multi-check-item checked"><input type="checkbox" checked /> 爱分享</label>
+        </div>
+      </div>
+
+      <!-- 当前状态（多选） -->
+      <div class="form-row">
+        <label class="label">当前状态 <span class="text-sm text-muted">（多选）</span></label>
+        <div class="multi-check-group">
+          <label class="multi-check-item checked"><input type="checkbox" checked /> 稳定学习</label>
+          <label class="multi-check-item"><input type="checkbox" /> 开始沉默</label>
+          <label class="multi-check-item"><input type="checkbox" /> 活跃下降</label>
+          <label class="multi-check-item checked"><input type="checkbox" checked /> 高频互动</label>
+          <label class="multi-check-item checked"><input type="checkbox" checked /> 高意向</label>
+        </div>
+      </div>
+
+      <!-- 推荐跟进方式 -->
+      <div class="form-row">
+        <label class="label">推荐跟进方式</label>
+        <textarea class="textarea" rows="2">第1周1v1个性化辅导；第2周作品打卡+鼓励；第3周推3980升级</textarea>
+      </div>
+
+      <!-- 当前最有效触点 -->
+      <div class="form-row">
+        <label class="label">当前最有效触点</label>
+        <input class="input" value="直播间互动 + 课后1v1微信语音" />
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- 保留原有自由备注区域 -->
+      <div class="form-row">
+        <label class="label">📋 补充说明 <span class="text-sm text-muted">（让接收人快速了解的额外信息）</span></label>
+        <textarea class="textarea" rows="3">张阿姨在训练营21天内完成全部基础笔画练习，主动询问陪伴营进阶内容。已购买980套餐。强意向A，直播时主动发言"老师我也想学"。</textarea>
+      </div>
+      <div class="form-row">
+        <label class="label">⚠️ 风险提示 <span class="text-sm text-muted">（接收人接手时要特别注意的）</span></label>
+        <textarea class="textarea" rows="2">手部偶有抖动，需关注书写时手腕支撑；家中独居，需主动1v1沟通建立信任。</textarea>
+      </div>
+    </div>
+
+    <!-- 备注 -->
+    <div class="card mb-4">
+      <div class="card-title mb-3">④ 其他</div>
+      <div class="form-row">
+        <label class="label">备注</label>
+        <textarea class="textarea" rows="2"></textarea>
+      </div>
+      <div class="form-row">
+        <label class="label">附件 <span class="text-sm text-muted">（一期预留，暂不支持）</span></label>
+        <button class="btn btn-default btn-sm" disabled>📎 添加附件</button>
+      </div>
+    </div>
+
+    <!-- 数据流提示 -->
+    <div class="banner banner-info">
+      <span>🔄</span>
+      <div>提交后将进入 <b>pending</b> 状态，王老师会收到待办通知。<b>接收成功后</b>：① 学员归属自动更新为王老师；② 您将自动转为"有限只读"承接人；③ 系统会写入 owner_history、stage_history、log_operation 完整审计记录。④ 核心顾虑/性格/状态等结构化信息随流转自动传递。</div>
+    </div>
+
+    <div class="flex gap-3 mt-4" style="justify-content:flex-end;">
+      <a href="transfer-list.html" class="btn btn-default">取消</a>
+      <button class="btn btn-default">💾 保存草稿</button>
+      <a href="transfer-detail.html" class="btn btn-primary">🚀 提交流转</a>
+    </div>
+  </div>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+calligraphy-backend/target/
+calligraphy-frontend/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Data
+data/
+
+# Maven archives
+apache-maven-*.zip
+
+# Installers
+*.msi
+
+# Office temp
+~$*
+
+# Docker
+deploy/backend/build/*.jar
+
+# Claude
+.claude/
+
+# Large binary files
+*.zip
+*.msi
+*.docx
+*.jpg
+*.jpeg
+*.png
+
+# Strange dir
+calligraphy-backend;C/

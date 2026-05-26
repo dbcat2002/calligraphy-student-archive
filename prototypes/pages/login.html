@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>登录 · 学员档案系统</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div style="text-align:center; margin-bottom:32px;">
+      <div style="width:60px;height:60px;border-radius:14px;margin:0 auto 16px;
+                  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+                  display:flex;align-items:center;justify-content:center;
+                  color:#fff;font-size:28px;font-weight:700;">墨</div>
+      <h1 style="font-size:22px;color:var(--gray-900);margin-bottom:6px;">中老年硬笔书法学员档案系统</h1>
+      <p class="text-muted text-sm">硬笔书法事业部 · 数字化小组</p>
+    </div>
+
+    <div class="form-row">
+      <label class="label">账号</label>
+      <input class="input" placeholder="请输入账号" value="admin" />
+    </div>
+    <div class="form-row">
+      <label class="label">密码</label>
+      <input class="input" type="password" placeholder="请输入密码" value="••••••••" />
+    </div>
+    <div class="form-row" style="display:flex; justify-content:space-between; align-items:center;">
+      <label class="checkbox"><input type="checkbox" checked /> 7 天内自动登录</label>
+      <a href="#" class="text-sm">忘记密码？</a>
+    </div>
+
+    <a href="dashboard.html" class="btn btn-primary btn-lg" style="width:100%; justify-content:center; margin-top:8px;">登录</a>
+
+    <div style="margin-top:24px; padding:14px; background:var(--gray-50); border-radius:8px; font-size:12.5px; color:var(--gray-600);">
+      <b>🎭 演示账号（点击登录即可切换）：</b>
+      <div style="margin-top:8px; display:grid; gap:6px;">
+        <a href="dashboard.html" onclick="localStorage.setItem('proto_role','admin')">👤 管理员 admin / admin@2026</a>
+        <a href="dashboard.html" onclick="localStorage.setItem('proto_role','supervisor')">👥 训练营主管 sup_tc / 123456</a>
+        <a href="dashboard.html" onclick="localStorage.setItem('proto_role','teacher')">🧑‍🏫 训练营班主任 teacher_a / 123456</a>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:24px;font-size:12px;color:var(--gray-400);">
+      © 2026 内部系统 · 仅供授权员工使用
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

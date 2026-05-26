@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>商机</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'opportunity-list', breadcrumb:'<a href="../index.html">原型导航</a> / 业务 / <b>商机</b>'});</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"></aside>
+<header class="header" id="header"></header>
+<main class="main">
+
+  <div class="page-header">
+    <div>
+      <div class="page-title">🎯 商机</div>
+      <div class="page-subtitle">学员意向跟踪 · 数据库表 opp_opportunity</div>
+    </div>
+    <button class="btn btn-primary">➕ 新建商机</button>
+  </div>
+
+  <div class="filter-bar">
+    <div><label class="label">学员</label><input class="input" /></div>
+    <div><label class="label">产品</label><select class="select"><option>全部</option><option>980 套餐</option><option>3980 套餐</option></select></div>
+    <div><label class="label">意向等级</label><select class="select"><option>全部</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+    <div><label class="label">状态</label><select class="select"><option>全部</option><option>open 进行中</option><option>won 已成交</option><option>lost 已丢失</option></select></div>
+    <div class="filter-actions"><button class="btn btn-primary">🔍 查询</button></div>
+  </div>
+
+  <table class="table">
+    <thead><tr><th>商机</th><th>学员</th><th>产品</th><th>意向</th><th>预期金额</th><th>预期成交时间</th><th>负责人</th><th>下一步</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>OP20260509001</td>
+        <td><a href="student-detail.html">张阿姨</a></td>
+        <td>3980 套餐</td>
+        <td><span class="tag tag-danger">A 强意向</span></td>
+        <td>¥3,980</td>
+        <td>2026-05-25</td>
+        <td>王老师</td>
+        <td>第 3 周推 3980 升级</td>
+        <td><span class="tag tag-info">进行中</span></td>
+        <td class="table-actions"><a href="#">查看</a><a href="#">编辑</a></td>
+      </tr>
+      <tr>
+        <td>OP20260508005</td>
+        <td>陈奶奶</td>
+        <td>980 套餐</td>
+        <td><span class="tag tag-warning">B 中意向</span></td>
+        <td>¥980</td>
+        <td>2026-05-20</td>
+        <td>陈老师</td>
+        <td>家人沟通 + 价格优惠</td>
+        <td><span class="tag tag-info">进行中</span></td>
+        <td class="table-actions"><a href="#">查看</a></td>
+      </tr>
+      <tr>
+        <td>OP20260507008</td>
+        <td>赵爷爷</td>
+        <td>980 套餐</td>
+        <td><span class="tag">D 无意向</span></td>
+        <td>¥980</td>
+        <td>—</td>
+        <td>张老师</td>
+        <td>已暂缓，6 月再跟</td>
+        <td><span class="tag tag-danger">已丢失</span></td>
+        <td class="table-actions"><a href="#">查看</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+</main>
+</div>
+</body>
+</html>

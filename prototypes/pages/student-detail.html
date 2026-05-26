@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>学员详情 · 张阿姨</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/app.js"></script>
+<script>mountLayout({active:'student-list', breadcrumb:'<a href="../index.html">原型导航</a> / <a href="student-list.html">学员列表</a> / <b>张阿姨</b>'});</script>
+<style>
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.overview-item {
+  text-align: center;
+  padding: 12px 8px;
+  background: var(--gray-50);
+  border-radius: 8px;
+}
+.overview-item .ov-label { font-size: 12px; color: var(--gray-500); margin-bottom: 4px; }
+.overview-item .ov-value { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+.overview-item .ov-value.danger { color: var(--danger); }
+.overview-item .ov-value.success { color: var(--success); }
+.overview-item .ov-value.warning { color: var(--warning); }
+.overview-item .ov-value.primary { color: var(--primary-600); }
+.lifecycle-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  padding: 16px 0;
+}
+.lifecycle-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  min-width: 120px;
+}
+.lifecycle-node .lc-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  border: 3px solid var(--gray-300);
+  background: #fff;
+  color: var(--gray-500);
+}
+.lifecycle-node.done .lc-dot { border-color: var(--success); background: var(--success-light); color: var(--success); }
+.lifecycle-node.current .lc-dot { border-color: var(--primary-500); background: var(--primary-50); color: var(--primary-600); box-shadow: 0 0 0 4px var(--primary-100); }
+.lifecycle-node .lc-label { font-size: 12px; color: var(--gray-500); margin-top: 6px; font-weight: 500; }
+.lifecycle-node.done .lc-label { color: var(--success); }
+.lifecycle-node.current .lc-label { color: var(--primary-600); font-weight: 600; }
+.lifecycle-node .lc-date { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+.lifecycle-line {
+  flex: 1;
+  height: 3px;
+  background: var(--gray-200);
+  margin: 0 -6px;
+  margin-bottom: 36px;
+}
+.lifecycle-line.done { background: var(--success); }
+.tag-category { margin-bottom: 12px; }
+.tag-category-title { font-size: 12px; color: var(--gray-500); margin-bottom: 6px; font-weight: 500; }
+.tag-auto { font-size: 10px; background: #fef3c7; color: #b45309; padding: 0 4px; border-radius: 3px; margin-left: 2px; }
+.multi-check-group {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.multi-check-item {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 12px; border: 1px solid var(--gray-300); border-radius: 6px;
+  font-size: 13px; cursor: pointer; background: #fff; transition: all .15s;
+}
+.multi-check-item:hover { border-color: var(--primary-500); }
+.multi-check-item.checked {
+  border-color: var(--primary-500); background: var(--primary-50); color: var(--primary-700);
+}
+.multi-check-item input { display: none; }
+.status-selector {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.status-option {
+  padding: 4px 10px; border-radius: 4px; font-size: 12px;
+  border: 1px solid var(--gray-300); cursor: pointer; transition: all .15s;
+}
+.status-option:hover { border-color: var(--primary-500); }
+.status-option.active { border-color: var(--primary-500); background: var(--primary-50); color: var(--primary-700); font-weight: 500; }
+.status-option.status-green { border-color: #a7f3d0; background: #d1fae5; color: #047857; }
+.status-option.status-yellow { border-color: #fde68a; background: #fef3c7; color: #b45309; }
+.status-option.status-red { border-color: #fecaca; background: #fee2e2; color: #b91c1c; }
+.status-option.status-blue { border-color: #bfdbfe; background: #dbeafe; color: #1d4ed8; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <header class="header" id="header"></header>
+  <main class="main">
+
+    <!-- 学员档案头 -->
+    <div class="card mb-4" style="display:flex;gap:20px;align-items:flex-start;">
+      <div class="avatar-circle avatar-lg" style="background:#fb7185">张</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+          <h2 style="font-size:20px;color:var(--gray-900);">张阿姨</h2>
+          <span class="text-muted">春暖花开</span>
+          <span class="tag tag-primary">训练营</span>
+          <span class="tag tag-danger">A 强意向</span>
+          <span class="tag tag-success">正常</span>
+          <span class="tag tag-info" style="background:#dbeafe;color:#1d4ed8;border-color:#bfdbfe;">稳定学习</span>
+          <span class="tag">2026年6月第1期</span>
+        </div>
+        <div class="dl" style="grid-template-columns:repeat(4, auto 1fr); max-width:none;">
+          <dt>编号</dt><dd>S20260308000123</dd>
+          <dt>手机号</dt><dd>138****8889 <a href="#" class="text-sm">显示</a></dd>
+          <dt>城市</dt><dd>北京</dd>
+          <dt>年龄段</dt><dd>56-60</dd>
+          <dt>来源渠道</dt><dd>抖音直播</dd>
+          <dt>当前负责人</dt><dd><b>陈老师</b>（训练营 · 王主管下属）</dd>
+          <dt>入营时间</dt><dd>2026-03-08</dd>
+          <dt>成为粉丝总天数</dt><dd>86 天</dd>
+          <dt>创建时间</dt><dd>2026-03-08 14:23</dd>
+          <dt>最近跟进</dt><dd>2 小时前</dd>
+        </div>
+      </div>
+      <div class="flex gap-2" style="flex-direction:column;">
+        <a href="transfer-create.html" class="btn btn-primary">🔄 发起流转</a>
+        <button class="btn btn-default">✏️ 编辑信息</button>
+        <button class="btn btn-default">🏷️ 添加标签</button>
+        <button class="btn btn-default">📝 添加服务记录</button>
+      </div>
+    </div>
+
+    <!-- ★ 新增：学员成长概览 -->
+    <div class="card mb-4" style="background:linear-gradient(135deg, #f0f4ff 0%, #faf5ff 100%); border:1px solid #e0e7ff;">
+      <div class="card-header" style="border-bottom-color:#e0e7ff;">
+        <div class="card-title">📊 学员成长概览</div>
+        <span class="text-sm text-muted">让接手老师第一眼知道：这个学员目前是什么情况</span>
+      </div>
+      <div class="overview-grid">
+        <div class="overview-item">
+          <div class="ov-label">已学习天数</div>
+          <div class="ov-value primary">86 天</div>
+        </div>
+        <div class="overview-item">
+          <div class="ov-label">当前状态</div>
+          <div class="ov-value success">稳定学习</div>
+        </div>
+        <div class="overview-item">
+          <div class="ov-label">当前风险</div>
+          <div class="ov-value warning">最近互动下降</div>
+        </div>
+        <div class="overview-item">
+          <div class="ov-label">最近互动</div>
+          <div class="ov-value">2 小时前</div>
+        </div>
+        <div class="overview-item">
+          <div class="ov-label">最近交作业</div>
+          <div class="ov-value">3 天前</div>
+        </div>
+        <div class="overview-item">
+          <div class="ov-label">当前建议</div>
+          <div class="ov-value primary" style="font-size:13px;">加强鼓励和作品反馈</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ 新增：生命周期时间轴 -->
+    <div class="card mb-4">
+      <div class="card-header">
+        <div class="card-title">🕐 生命周期时间轴</div>
+        <a href="#" class="text-sm">展开全部事件 →</a>
+      </div>
+      <div class="lifecycle-track">
+        <div class="lifecycle-node done">
+          <div class="lc-dot">📺</div>
+          <div class="lc-label">抖音直播间</div>
+          <div class="lc-date">3月1日</div>
+        </div>
+        <div class="lifecycle-line done"></div>
+        <div class="lifecycle-node done">
+          <div class="lc-dot">📝</div>
+          <div class="lc-label">训练营</div>
+          <div class="lc-date">3月3日</div>
+        </div>
+        <div class="lifecycle-line done"></div>
+        <div class="lifecycle-node done">
+          <div class="lc-dot">✏️</div>
+          <div class="lc-label">第一次交作业</div>
+          <div class="lc-date">3月5日</div>
+        </div>
+        <div class="lifecycle-line done"></div>
+        <div class="lifecycle-node done">
+          <div class="lc-dot">💬</div>
+          <div class="lc-label">被老师点评</div>
+          <div class="lc-date">3月8日</div>
+        </div>
+        <div class="lifecycle-line done"></div>
+        <div class="lifecycle-node done">
+          <div class="lc-dot">❓</div>
+          <div class="lc-label">第一次问会员课</div>
+          <div class="lc-date">3月12日</div>
+        </div>
+        <div class="lifecycle-line"></div>
+        <div class="lifecycle-node current">
+          <div class="lc-dot">🎯</div>
+          <div class="lc-label">成交980陪伴营</div>
+          <div class="lc-date">3月15日</div>
+        </div>
+        <div class="lifecycle-line"></div>
+        <div class="lifecycle-node">
+          <div class="lc-dot">⭐</div>
+          <div class="lc-label">转会员</div>
+          <div class="lc-date">待发生</div>
+        </div>
+      </div>
+      <div class="timeline mt-4" style="max-height:180px;overflow-y:auto;">
+        <div class="timeline-item success">
+          <div class="timeline-time">2026-03-15 16:30 · 系统</div>
+          <div class="timeline-title">成交980陪伴营</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">2026-03-12 10:15 · 陈老师 · 微信沟通</div>
+          <div class="timeline-title">第一次问会员课</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">2026-03-08 20:00 · 陈老师 · 直播间互动</div>
+          <div class="timeline-title">被老师点评 — "基础笔画有灵气"</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">2026-03-05 09:30 · 系统自动</div>
+          <div class="timeline-title">第一次交作业</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">2026-03-03 08:00 · 系统</div>
+          <div class="timeline-title">进入训练营</div>
+        </div>
+        <div class="timeline-item muted">
+          <div class="timeline-time">2026-03-01 19:45 · 系统</div>
+          <div class="timeline-title">进入抖音直播间</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 Tab -->
+    <div class="tabs">
+      <div class="tab active">📋 概览</div>
+      <div class="tab">📝 服务记录 <span class="count">23</span></div>
+      <div class="tab"><a href="chat-viewer.html" style="color:inherit;">💬 聊天记录</a> <span class="count">523</span></div>
+      <div class="tab">🔄 流转历史 <span class="count">2</span></div>
+      <div class="tab">💰 订单 <span class="count">0</span></div>
+      <div class="tab">🎯 商机 <span class="count">1</span></div>
+      <div class="tab">📜 操作日志 <span class="count">42</span></div>
+    </div>
+
+    <div class="two-col">
+      <!-- 基础信息（扩展） -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">基础信息</div>
+          <a href="#" class="text-sm">编辑</a>
+        </div>
+        <div class="dl">
+          <dt>姓名</dt><dd>张阿姨</dd>
+          <dt>微信昵称</dt><dd>春暖花开</dd>
+          <dt>手机号</dt><dd>138****8889</dd>
+          <dt>微信号</dt><dd>zhang_ayi_2026</dd>
+          <dt>企微客户ID</dt><dd>wxid_xxxxxxx</dd>
+          <dt>性别</dt><dd>女</dd>
+          <dt>年龄</dt><dd>58</dd>
+          <dt>生日</dt><dd>1968-05-12</dd>
+          <dt>城市</dt><dd>北京</dd>
+          <dt>年龄段</dt><dd>56-60</dd>
+          <dt>职业/身份</dt><dd>退休教师</dd>
+          <dt>婚姻/家庭情况</dt><dd>已婚，子女已独立</dd>
+          <dt>是否退休</dt><dd><span class="tag tag-success">是</span></dd>
+          <dt>空闲时间段</dt><dd>工作日上午、周末全天</dd>
+          <dt>来源渠道</dt><dd>抖音直播</dd>
+          <dt>训练营期数</dt><dd>2026年6月第1期</dd>
+          <dt>会员对接日期</dt><dd>2026-03-08</dd>
+          <dt>初步情况概述</dt><dd style="font-weight:400;line-height:1.6;">退休后想培养兴趣爱好，在直播间看到书法课很感兴趣，希望系统学习硬笔书法。</dd>
+        </div>
+      </div>
+
+      <!-- 归属信息（扩展用户状态） -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">归属信息（核心）</div>
+        </div>
+        <div class="dl">
+          <dt>当前阶段</dt><dd><span class="tag tag-primary">训练营</span></dd>
+          <dt>所属团队</dt><dd>训练营</dd>
+          <dt>当前负责人</dt><dd><b>陈老师</b> (teacher_a)</dd>
+          <dt>当前主管</dt><dd>王主管 (sup_tc)</dd>
+          <dt>分配状态</dt><dd><span class="tag tag-success">已分配</span></dd>
+          <dt>意向等级</dt><dd><span class="tag tag-danger">A 强意向</span></dd>
+          <dt>风险状态</dt><dd><span class="tag tag-success">正常</span></dd>
+          <dt>成交状态</dt><dd><span class="tag tag-success">980 成交</span></dd>
+          <dt>已购产品</dt><dd>980 陪伴营</dd>
+          <dt>用户状态</dt><dd>
+            <div class="status-selector">
+              <span class="status-option status-green active">稳定学习</span>
+              <span class="status-option status-blue">刚入营</span>
+              <span class="status-option status-green">高参与</span>
+              <span class="status-option status-yellow">开始沉默</span>
+              <span class="status-option status-green">重新活跃</span>
+              <span class="status-option status-blue">开始咨询</span>
+              <span class="status-option status-yellow">犹豫观察</span>
+              <span class="status-option status-red">高意向</span>
+              <span class="status-option status-green">已成交</span>
+              <span class="status-option status-red">有流失风险</span>
+            </div>
+          </dd>
+        </div>
+        <div class="divider"></div>
+        <div class="text-sm text-muted">📍 此学员当前归 <b>陈老师</b> 负责。如需流转，请走流转流程。</div>
+      </div>
+    </div>
+
+    <!-- ★ 新增：成交信息模块 -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">💰 成交信息</div>
+        <a href="#" class="text-sm">+ 添加成交记录</a>
+      </div>
+      <table class="table" style="margin:-20px;">
+        <thead>
+          <tr>
+            <th>成交日期</th>
+            <th>成交产品</th>
+            <th>成交金额</th>
+            <th>成交渠道</th>
+            <th>订单号</th>
+            <th>支付状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026-03-15</td>
+            <td><span class="tag tag-success">980 陪伴营</span></td>
+            <td style="font-weight:600;color:var(--danger);">¥980</td>
+            <td>抖音直播间</td>
+            <td><a href="#">O20260315088</a></td>
+            <td><span class="tag tag-success">已支付</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ★ 新增：学习数据模块 -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">📚 学习数据</div>
+        <span class="text-sm text-muted">数据由系统自动统计</span>
+      </div>
+      <div class="stat-grid" style="grid-template-columns:repeat(6,1fr);gap:12px;">
+        <div style="text-align:center;padding:12px 8px;background:var(--gray-50);border-radius:8px;">
+          <div style="font-size:12px;color:var(--gray-500);">累计学习天数</div>
+          <div style="font-size:22px;font-weight:700;color:var(--primary-600);margin-top:4px;">86</div>
+        </div>
+        <div style="text-align:center;padding:12px 8px;background:var(--gray-50);border-radius:8px;">
+          <div style="font-size:12px;color:var(--gray-500);">作业提交次数</div>
+          <div style="font-size:22px;font-weight:700;color:var(--success);margin-top:4px;">42</div>
+        </div>
+        <div style="text-align:center;padding:12px 8px;background:var(--gray-50);border-radius:8px;">
+          <div style="font-size:12px;color:var(--gray-500);">最近学习时间</div>
+          <div style="font-size:14px;font-weight:600;color:var(--gray-900);margin-top:4px;">2小时前</div>
+        </div>
+        <div style="text-align:center;padding:12px 8px;background:var(--gray-50);border-radius:8px;">
+          <div style="font-size:12px;color:var(--gray-500);">直播参与次数</div>
+          <div style="font-size:22px;font-weight:700;color:var(--info);margin-top:4px;">18</div>
+        </div>
+        <div style="text-align:center;padding:12px 8px;background:var(--gray-50);border-radius:8px;">
+          <div style="font-size:12px;color:var(--gray-500);">被点评次数</div>
+          <div style="font-size:22px;font-weight:700;color:var(--warning);margin-top:4px;">15</div>
+        </div>
+        <div style="text-align:center;padding:12px 8px;background:var(--gray-50);border-radius:8px;">
+          <div style="font-size:12px;color:var(--gray-500);">连续断练天数</div>
+          <div style="font-size:22px;font-weight:700;color:var(--danger);margin-top:4px;">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ 优化：分类标签系统 -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">🏷️ 标签</div>
+        <div>
+          <a href="#" class="text-sm">+ 手动添加标签</a>
+          <span class="text-sm text-muted" style="margin-left:8px;">|</span>
+          <a href="#" class="text-sm" style="margin-left:8px;">⚙️ 自动标签规则</a>
+        </div>
+      </div>
+
+      <!-- 学习类标签 -->
+      <div class="tag-category">
+        <div class="tag-category-title">📖 学习类</div>
+        <div class="flex gap-2" style="flex-wrap:wrap;">
+          <span class="tag tag-success">连续打卡 <span class="tag-auto">自动</span> ×</span>
+          <span class="tag tag-warning">容易断练 ×</span>
+          <span class="tag tag-success">主动交作业 <span class="tag-auto">自动</span> ×</span>
+          <span class="tag tag-info">喜欢被点评 ×</span>
+        </div>
+      </div>
+
+      <!-- 性格类标签 -->
+      <div class="tag-category">
+        <div class="tag-category-title">😊 性格类</div>
+        <div class="flex gap-2" style="flex-wrap:wrap;">
+          <span class="tag tag-purple">需要鼓励 ×</span>
+          <span class="tag">慢热型 ×</span>
+          <span class="tag tag-pink">爱表达 ×</span>
+          <span class="tag">理性型 ×</span>
+        </div>
+      </div>
+
+      <!-- 风险类标签 -->
+      <div class="tag-category">
+        <div class="tag-category-title">⚠️ 风险类</div>
+        <div class="flex gap-2" style="flex-wrap:wrap;">
+          <span class="tag tag-danger">三天未互动 <span class="tag-auto">自动</span> ×</span>
+          <span class="tag tag-danger">一周未练习 <span class="tag-auto">自动</span> ×</span>
+          <span class="tag tag-danger">长期潜水 <span class="tag-auto">自动</span> ×</span>
+        </div>
+      </div>
+
+      <!-- 转化类标签 -->
+      <div class="tag-category">
+        <div class="tag-category-title">🎯 转化类</div>
+        <div class="flex gap-2" style="flex-wrap:wrap;">
+          <span class="tag tag-success">主动问课程 <span class="tag-auto">自动</span> ×</span>
+          <span class="tag tag-success">对老师认可高 ×</span>
+          <span class="tag tag-primary">问长期学习 ×</span>
+          <span class="tag tag-warning">价格敏感 ×</span>
+        </div>
+      </div>
+
+      <!-- 自动化标签说明 -->
+      <div class="banner banner-warning" style="margin-top:12px;">
+        <span>🤖</span>
+        <div><b>自动标签规则：</b>连续3天交作业 → 高意向 | 看课未成交 → 待追单 | 点击398链接 → 低价敏感 | 长时间未回复 → 沉默 | 已多次进营 → 多次复训。标签可自动生成也可手动添加。</div>
+      </div>
+    </div>
+
+    <!-- ★ 新增：会员活跃和认可度 -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">❤️ 会员活跃和认可度</div>
+        <a href="#" class="text-sm">编辑</a>
+      </div>
+      <div class="two-col">
+        <div class="dl">
+          <dt>活跃度</dt><dd><span class="tag tag-success">高</span></dd>
+          <dt>服务参与度</dt><dd><span class="tag tag-success">高</span></dd>
+          <dt>班级融入度</dt><dd><span class="tag tag-success">高</span></dd>
+          <dt>当前满意度</dt><dd><span class="tag tag-success">满意</span></dd>
+          <dt>最满意点</dt><dd>老师点评细致、课程体系清晰</dd>
+          <dt>最大不满点</dt><dd>—</dd>
+        </div>
+        <div class="dl">
+          <dt>对老师信任度</dt><dd><span class="tag tag-success">高</span></dd>
+          <dt>对班主任信任度</dt><dd><span class="tag tag-success">高</span></dd>
+          <dt>对社群归属感</dt><dd><span class="tag tag-info">中</span></dd>
+          <dt>是否愿意分享</dt><dd><span class="tag tag-success">是</span></dd>
+          <dt>传播意愿</dt><dd><span class="tag tag-success">高</span></dd>
+          <dt>情绪价值需求</dt><dd>需要鼓励和认可</dd>
+          <dt>陪伴需求</dt><dd>希望有同学互动交流</dd>
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ 新增：会员消费能力初级判断 -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">💳 会员消费能力初级判断</div>
+        <a href="#" class="text-sm">编辑</a>
+      </div>
+      <div class="dl" style="grid-template-columns:140px 1fr 140px 1fr;">
+        <dt>支付能力初判</dt><dd><span class="tag tag-success">中等偏上</span></dd>
+        <dt>是否需要重点跟进</dt><dd><span class="tag tag-danger">是</span></dd>
+        <dt>历史消费能力</dt><dd>已购980</dd>
+        <dt>对价格敏感度</dt><dd><span class="tag tag-info">中等</span></dd>
+        <dt>高客单接受度</dt><dd><span class="tag tag-warning">需引导</span></dd>
+        <dt>是否适合做案例</dt><dd><span class="tag tag-success">是</span></dd>
+        <dt>对会员权益最感兴趣点</dt><dd style="grid-column:span 3;">1对1点评指导、系统进阶课程</dd>
+      </div>
+    </div>
+
+    <!-- ★ 新增：赠送产品/权益 -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">🎁 赠送产品/权益</div>
+        <a href="#" class="text-sm">+ 添加</a>
+      </div>
+      <table class="table" style="margin:-20px;">
+        <thead>
+          <tr>
+            <th>赠送产品</th>
+            <th>赠送日期</th>
+            <th>有效期</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>3天体验课</td>
+            <td>2026-03-08</td>
+            <td>2026-03-11</td>
+            <td><span class="tag">已过期</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 服务记录预览 -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">📝 最近服务记录</div>
+        <a href="#" class="text-sm">查看全部 23 条 →</a>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item success">
+          <div class="timeline-time">2026-05-09 12:23 · 陈老师 · 电话沟通</div>
+          <div class="timeline-title">学员表达对系统课程兴趣，询问 980 套餐内容</div>
+          <div class="timeline-desc">学员说：孩子也支持她学习，关键看课程是否系统。下一步：发送课程详情链接 + 1 对 1 咨询邀约。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">2026-05-08 19:08 · 陈老师 · 微信跟进</div>
+          <div class="timeline-title">推送了 7 天体验营成果展示</div>
+          <div class="timeline-desc">学员对其他学员的进步表示惊讶，主动询问"我能不能学好"。</div>
+        </div>
+        <div class="timeline-item warning">
+          <div class="timeline-time">2026-05-06 14:00 · 陈老师 · 直播间互动</div>
+          <div class="timeline-title">学员在直播间发送了"老师我也想学"</div>
+          <div class="timeline-desc">立即添加好友，进入训练营 7 天体验。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 流转历史预览 -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">🔄 流转历史 / 归属时间线</div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">2026-03-08 14:23（当前）</div>
+          <div class="timeline-title">归属：<b>陈老师</b>（训练营）</div>
+          <div class="timeline-desc">来源：导入批次 IB202603080001（initial 初始绑定）</div>
+        </div>
+      </div>
+      <div class="text-sm text-muted">此学员从未发生过流转。</div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
